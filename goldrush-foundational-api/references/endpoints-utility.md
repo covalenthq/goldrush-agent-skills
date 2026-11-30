@@ -49,6 +49,10 @@
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
+#### Related guides
+
+- [How to get all transactions in a block](https://goldrush.dev/guides/how-to-get-all-historical-transactions-in-a-block/)
+
 ---
 
 ## Chain Status API
@@ -266,7 +270,7 @@
 
 #### Related guides
 
-    How to Fetch Onchain Gas Prices and Estimate Gas Costs
+- [What is gwei? Wei, gwei, ether and how Ethereum gas fees work](https://goldrush.dev/guides/understanding-gwei/)
 
 ---
 
@@ -337,6 +341,12 @@
 > **Note:** Supports a comma separated list of token contract addresses.
 
 If no date range is provided, the spot price (with a 5 minute refresh) is provided.
+
+#### Related guides
+
+- [How to calculate crypto cost basis and capital gains](https://goldrush.dev/guides/calculate-crypto-cost-basis-and-capital-gains-with-covalent/)
+
+- [How to calculate impermanent loss (with examples)](https://goldrush.dev/guides/how-to-calculate-impermanent-loss-with-examples/)
 
 ---
 
@@ -412,6 +422,10 @@ If no date range is provided, the spot price (with a 5 minute refresh) is provid
 **Processing:** Realtime
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+#### Related guides
+
+- [How do smart contract ABIs work?](https://goldrush.dev/guides/how-do-smart-contract-abis-work/)
 
 ---
 
@@ -491,6 +505,10 @@ If no date range is provided, the spot price (with a 5 minute refresh) is provid
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
+#### Related guides
+
+- [How to fetch UserOperations (UserOps) for a smart account](https://goldrush.dev/guides/how-to-fetch-user-operations-userops-for-a-specific-wallet-address/)
+
 ---
 
 ## Event Logs API
@@ -566,6 +584,10 @@ If no date range is provided, the spot price (with a 5 minute refresh) is provid
 - For a block range greater than 2,000 blocks:- The response will include up to 10,000 logs.
 - If the number of logs exceeds 10,000, no logs will be included in the response. Instead, the response will contain a suggested range within the `info` object, including a link and message.
 
+#### Related guides
+
+- [How do smart contract ABIs work?](https://goldrush.dev/guides/how-do-smart-contract-abis-work/)
+
 ---
 
 ## DEX Pool Spot Price API
@@ -623,6 +645,10 @@ If no date range is provided, the spot price (with a 5 minute refresh) is provid
 
 > **Note:** Supports pools on Uniswap V2, V3 and their forks on all [Foundational Chains](https://goldrush.dev/chains/).
 
+#### Related guides
+
+- [How to calculate impermanent loss (with examples)](https://goldrush.dev/guides/how-to-calculate-impermanent-loss-with-examples/)
+
 ---
 
 ## ENS Name Resolution API
@@ -668,7 +694,7 @@ If no date range is provided, the spot price (with a 5 minute refresh) is provid
 
 #### Related guides
 
-    How to Resolve a Wallet Address Given an ENS Domain
+- [How to resolve a wallet address from an ENS name](https://goldrush.dev/guides/how-to-resolve-a-wallet-address-given-an-ens-domain/)
 
 ---
 

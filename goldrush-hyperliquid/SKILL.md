@@ -1,6 +1,6 @@
 ---
 name: goldrush-hyperliquid
-description: "GoldRush Hyperliquid API - the complete data layer for Hyperliquid (HyperCore + HIP-3 + HyperEVM). Use this skill whenever the user is building on Hyperliquid, mentions hitting Hyperliquid /info rate limits or the 1000-subscription-per-IP cap on wss://api.hyperliquid.xyz/ws, needs a drop-in replacement for api.hyperliquid.xyz/info or /ws, wants to subscribe to l2Book (aggregated order book, wildcard coin) or the GoldRush-native l4Book (order-level diff stream with user/oid/cloid/tif), wants HIP-3 market data, needs real-time wallet streaming for HyperCore, or needs pre-decoded liquidations or vault events. The Info API and WebSocket API at hypercore.goldrushdata.com are byte-for-byte wire-compatible with the public Hyperliquid endpoints and have no rate limits or per-IP subscription caps. For non-Hyperliquid blockchain data, use goldrush-foundational-api instead."
+description: "GoldRush Hyperliquid API - the complete data layer for Hyperliquid (HyperCore + HIP-3 + HyperEVM). Use this skill whenever the user is building on Hyperliquid, mentions hitting Hyperliquid /info rate limits or the 1000-subscription-per-IP cap on wss://api.hyperliquid.xyz/ws, needs a drop-in replacement for api.hyperliquid.xyz/info or /ws, wants to subscribe to l2Book (aggregated order book, wildcard coin) or the GoldRush-native l4Book (order-level diff stream with user/oid/cloid/tif), wants HIP-3 market data, needs real-time wallet fills for HyperCore, or needs a market-wide liquidation feed. The Info API and Hyperliquid WebSocket API at hypercore.goldrushdata.com are byte-for-byte wire-compatible with the public Hyperliquid endpoints and have no rate limits or per-IP subscription caps. For non-Hyperliquid blockchain data, use goldrush-foundational-api instead."
 ---
 
 # GoldRush Hyperliquid API
@@ -8,7 +8,7 @@ description: "GoldRush Hyperliquid API - the complete data layer for Hyperliquid
 The complete data layer for Hyperliquid. One API key unlocks:
 
 - **Info API** - drop-in replacement for `POST api.hyperliquid.xyz/info` at `hypercore.goldrushdata.com/info`. No rate limits. Same request body, same response shape.
-- **WebSocket API** - drop-in replacement for `wss://api.hyperliquid.xyz/ws` at `wss://hypercore.goldrushdata.com/ws?key=<KEY>`. No 1000-subscription-per-IP cap. `l2Book` (wildcard `coin`) and the GoldRush-native `l4Book` order-level diff stream.
+- **Hyperliquid WebSocket API** - drop-in replacement for `wss://api.hyperliquid.xyz/ws` at `wss://hypercore.goldrushdata.com/ws?key=<KEY>`. No 1000-subscription-per-IP cap. `l2Book` (wildcard `coin`) and the GoldRush-native `l4Book` order-level diff stream.
 - **Foundational API** - HyperEVM token balances, transfers, approvals, NFTs, gas.
 
 ## Drop-in Info API
@@ -117,24 +117,25 @@ Any other `type` value returns `{"error":"unsupported_type","type":"<the type yo
 | Need | Use |
 |---|---|
 | Account state, market snapshot, open orders | Info API (`POST /info`) |
-| Live order book - aggregated price levels, wildcard across all assets | WebSocket API `l2Book` on `wss://hypercore.goldrushdata.com/ws` |
-| Live order book - per-order detail, queue position, per-user flow attribution | WebSocket API `l4Book` (snapshot + per-block diffs, **GoldRush-native**) |
-| Real-time wallet activity (1 → 10,000 wallets) | `walletTxs` subscription |
-| HIP-3 and HIP-4 OHLCV candles | `ohlcvCandlesForPair` with `xyz:GOLD-USDC` syntax |
-| Pre-decoded liquidations and vault events | `walletTxs` → `HypercoreFillTransaction.liquidation`, `HypercoreLedgerEvent` |
+| Live order book - aggregated price levels, wildcard across all assets | Hyperliquid WebSocket API `l2Book` on `wss://hypercore.goldrushdata.com/ws` |
+| Live order book - per-order detail, queue position, per-user flow attribution | Hyperliquid WebSocket API `l4Book` (snapshot + per-block diffs, **GoldRush-native**) |
+| Real-time wallet fills (up to 1,000 wallets per subscription) | Hyperliquid WebSocket API `userFills` |
+| Every fill on HyperCore | Hyperliquid WebSocket API `allFills` |
+| Market-wide liquidation feed | Hyperliquid WebSocket API `liquidationFills` |
+| Live vault, staking, and ledger events for wallets | Hyperliquid WebSocket API `userNonFundingLedgerUpdates` |
+| HIP-3 and HIP-4 OHLCV candles | Info API `candleSnapshot` with `xyz:GOLD` syntax |
 | HyperEVM (chain `999`) token balances/transfers/NFTs | Foundational API on `hyperevm-mainnet` |
 
 ## Critical rules
 
 1. **Info API endpoint URL** - `https://hypercore.goldrushdata.com/info` (note: `hypercore`, not `hyperliquid`).
 2. **Info API auth header** - `Authorization: Bearer <GOLDRUSH_API_KEY>`. Same key as Foundational.
-3. **WebSocket API endpoint URL** - `wss://hypercore.goldrushdata.com/ws?key=<GOLDRUSH_API_KEY>`. Auth is a `?key=` query parameter at connect time; **no `Authorization` header is sent**. Same key as the Info API.
+3. **Hyperliquid WebSocket API endpoint URL** - `wss://hypercore.goldrushdata.com/ws?key=<GOLDRUSH_API_KEY>`. Auth is a `?key=` query parameter at connect time; **no `Authorization` header is sent**. Same key as the Info API.
 4. **Wire-compat with Hyperliquid** - Info API request body and WebSocket subscription payloads are byte-for-byte identical to the public Hyperliquid endpoints for implemented types/channels.
 5. **`l4Book` is GoldRush-only** - it does not exist on `wss://api.hyperliquid.xyz/ws`. `coin` is required; `l2Book`'s `coin` is optional (wildcard streams every asset).
-6. **HIP-3 and HIP-4 syntax** - `<deployer>:<symbol>-<quote>` for OHLCV pairs (e.g. `xyz:GOLD-USDC`); plain symbol for OHLCV tokens.
-7. **Streaming chain enum** - `HYPERCORE_MAINNET` (SCREAMING_SNAKE_CASE), not `hypercore-mainnet`.
-8. **Historical depth** - HyperCore data starts at block 606,858,021 (2025-05-25T14:32:53Z); HyperEVM goes back to genesis.
-9. **No rate limits** on the Info API and WebSocket API for HyperCore. No 1000-subscription-per-IP cap on the WebSocket API.
+6. **HIP-3 syntax** - `<deployer>:<symbol>` for `coin` (e.g. `xyz:GOLD`). HIP-4 outcomes use `#<encoding>` (e.g. `#1230`).
+7. **Historical depth** - HyperCore data starts at block 606,858,021 (2025-05-25T14:32:53Z); HyperEVM goes back to genesis.
+8. **No rate limits** on the Info API and Hyperliquid WebSocket API for HyperCore. No 1000-subscription-per-IP cap on the Hyperliquid WebSocket API.
 
 ## Reference Files
 
@@ -143,5 +144,3 @@ Any other `type` value returns `{"error":"unsupported_type","type":"<the type yo
 | [overview.md](references/overview.md) | Need full product overview, infrastructure details, or what's available across all surfaces |
 | [info-api.md](references/info-api.md) | Building against the `POST /info` endpoint - migration, SDK overrides, per-endpoint reference |
 | [websocket-api.md](references/websocket-api.md) | Building against `wss://hypercore.goldrushdata.com/ws` - `l2Book` aggregated snapshots, `l4Book` order-level diffs, per-endpoint reference and recipes |
-| [streaming.md](references/streaming.md) | Building real-time features over GraphQL streaming subscriptions - wallet firehose, HIP-3 and HIP-4 OHLCV, liquidations and vault events |
-| [roadmap.md](references/roadmap.md) | What's shipping next - type expansion, time-travel, cross-venue, signed responses |

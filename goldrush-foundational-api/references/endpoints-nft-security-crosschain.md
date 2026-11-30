@@ -53,7 +53,7 @@
 
 #### Related guides
 
-    How to Create an NFT Allowlist (AKA Whitelist)
+- [How to verify NFT ownership in a collection](https://goldrush.dev/guides/how-to-verify-nft-ownership-in-a-collection/)
 
 ---
 
@@ -116,7 +116,9 @@
 
 #### Related guides
 
-    How to Create an NFT Allowlist (AKA Whitelist)
+- [How to verify NFT ownership in a collection](https://goldrush.dev/guides/how-to-verify-nft-ownership-in-a-collection/)
+
+- [How to create an NFT allowlist (whitelist)](https://goldrush.dev/guides/how-to-create-an-nft-allowlist/)
 
 ---
 
@@ -179,6 +181,10 @@
 **Processing:** Realtime
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+#### Related guides
+
+- [What is an NFT API? A developer's guide](https://goldrush.dev/guides/navigating-nft-apis-a-comprehensive-introduction/)
 
 ---
 
@@ -361,7 +367,7 @@
 
 Subsequent pages cost `1` credit.
 
-All EVM chains are supported. When no chains are specified, the [Foundational Chains](https://goldrush.dev/chains) are passed as default.
+All EVM chains are supported. When no chains are specified, the [Foundational Chains](https://goldrush.dev/chains/) are passed as default.
 
 Domain names (e.g. `demo.eth`) are not supported.
 
@@ -369,7 +375,11 @@ The UNIX `cutoff-timestamp` retrieves the token balance snapshot from the neares
 
 Balances presented in descending order of the fiat quote value for most major tokens. Minor tokens may be presented in descending order of their `last_transferred_at` timestamp.
 
-Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview#foundational-chains).
+Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview/#foundational-chains).
+
+#### Related guides
+
+- [How to build a multi-chain crypto portfolio tracker with the GoldRush API](https://goldrush.dev/guides/building-a-web3-portfolio-tracker-with-the-covalent-api/)
 
 ---
 
@@ -455,7 +465,7 @@ Calls `with-logs` costs `0.2` credits/item.
 
 Calls `with-decoded-logs` costs `0.25` credits/item.
 
-This Multichain & Multiaddress Transactions API is supported across all EVM chains. When no chains are specified, the [Foundational Chains](https://goldrush.dev/chains) are passed as default.
+This Multichain & Multiaddress Transactions API is supported across all EVM chains. When no chains are specified, the [Foundational Chains](https://goldrush.dev/chains/) are passed as default.
 
 Domain names (e.g. `demo.eth`) are not supported.
 

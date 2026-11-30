@@ -48,8 +48,7 @@ goldrush-hyperliquid/
 └── references/
     ├── overview.md
     ├── info-api.md
-    ├── websocket-api.md
-    └── streaming.md
+    └── websocket-api.md
 
 goldrush-json-rpc/
 ├── SKILL.md              ← entry point
