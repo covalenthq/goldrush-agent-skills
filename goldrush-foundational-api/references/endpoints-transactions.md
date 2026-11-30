@@ -87,11 +87,7 @@ Internal transactions are included in the response by using `with-internal` and 
 
 #### Related guides
 
-    Comparing GoldRush's Transactions API to RPC Providers
-  
-
-  
-    How to Get Transaction History for an Address on Ethereum
+    What are internal transactions in Ethereum? Message calls, traces and how to get them
 
 ---
 
@@ -180,6 +176,10 @@ Internal transactions are included in the response by using `with-internal` and 
 
 Enabling `no-logs` reduces request cost to `0.05` credits/item.
 
+#### Related guides
+
+    How to get all transactions in a block
+
 ---
 
 ## Block Transactions API
@@ -187,6 +187,7 @@ Enabling `no-logs` reduces request cost to `0.05` credits/item.
 **Operation Identity:**
 - Operation ID: `getTransactionsForBlockHash`
 - `GET /v1/{chainName}/block_hash/{blockHash}/transactions_v3/`
+- SDK: `TransactionService.getTransactionsForBlock()`
 
 **Role:** specialized | **Credit Cost:** 0.1 per item | **API Type:** REST
 
@@ -260,23 +261,7 @@ Enabling `no-logs` reduces request cost to `0.05` credits/item.
 
 #### Related guides
 
-    Introducing Transactions V3 APIs
-  
-
-  
-    Comparing GoldRush's Transactions API to RPC Providers
-  
-
-  
-    How to Track Wallets or Transactions with the GoldRush API
-  
-
-  
-    How to Get the Number of Transactions in a Block 
-  
-
-  
-    How to Get All Historical Transactions in a Block
+    How to get all transactions in a block
 
 ---
 
@@ -377,15 +362,7 @@ Internal transactions are included in the response by using `with-internal` and 
 
 #### Related guides
 
-    Introducing Transactions V3 APIs
-  
-
-  
-    Comparing GoldRush's Transactions API to RPC Providers
-  
-
-  
-    How to Get Transaction History for an Address on Ethereum
+    How to get transaction history for an address on Ethereum
 
 ---
 
@@ -487,15 +464,7 @@ Internal transactions are included in the response by using `with-internal` and 
 
 #### Related guides
 
-    Introducing Transactions V3 APIs
-  
-
-  
-    Comparing GoldRush's Transactions API to RPC Providers
-  
-
-  
-    How to Get Transaction History for an Address on Ethereum
+    How to get transaction history for an address on Ethereum
 
 ---
 
@@ -504,6 +473,7 @@ Internal transactions are included in the response by using `with-internal` and 
 **Operation Identity:**
 - Operation ID: `getRecentTransactionsForAddress`
 - `GET /v1/{chainName}/address/{walletAddress}/transactions_v3/`
+- SDK: `TransactionService.getAllTransactionsForAddress()`
 
 **Role:** primary | **Credit Cost:** 0.1 per item | **API Type:** REST
 
@@ -594,11 +564,7 @@ Internal transactions are included in the response by using `with-internal` and 
 
 #### Related guides
 
-    Introducing Transactions V3 APIs
-  
-
-  
-    Comparing GoldRush's Transactions API to RPC Providers
+    How to get transaction history for an address on Ethereum
 
 ---
 
@@ -694,15 +660,7 @@ Enabling `no-logs` reduces request cost to `0.05` credits/item.
 
 #### Related guides
 
-    Scaling Transactions API with Time Buckets
-  
-
-  
-    Introducing Transactions V3 APIs
-  
-
-  
-    Comparing GoldRush's Transactions API to RPC Providers
+    How to get transaction history for an address on Ethereum
 
 ---
 
@@ -765,15 +723,7 @@ Enabling `no-logs` reduces request cost to `0.05` credits/item.
 
 #### Related guides
 
-    Building Web3 Wallets (Part 7) - Multi-Chain Wallet Activity Summary 
-  
-
-  
-    Comparing GoldRush's Transactions API to RPC Providers
-  
-
-  
-    How to Get Transaction History for an Address on Ethereum
+    How to get transaction history for an address on Ethereum
 
 ---
 
@@ -845,6 +795,10 @@ Enabling `no-logs` reduces request cost to `0.05` credits/item.
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
 > **Note:** Only supports non-HD bitcoin addresses.
+
+#### Related guides
+
+    Bitcoin wallet address lookup and transaction tracking: a developer's guide
 
 ---
 

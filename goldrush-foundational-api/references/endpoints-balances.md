@@ -68,6 +68,10 @@
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
+#### Related guides
+
+    Bitcoin wallet address lookup and transaction tracking: a developer's guide
+
 ---
 
 ## Bitcoin HD Wallet Balance API
@@ -142,6 +146,14 @@
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
 > **Note:** Requests that return status 200 and no data cost 0.1 credits.
+
+#### Related guides
+
+    Bitcoin wallet address lookup and transaction tracking: a developer's guide
+  
+
+  
+    What is a deterministic (HD) wallet and how does it work?
 
 ---
 
@@ -229,6 +241,14 @@
 **Processing:** Realtime
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+#### Related guides
+
+    How to calculate crypto cost basis and capital gains
+  
+
+  
+    Build your own crypto tax calculator with Google Sheets
 
 ---
 
@@ -359,7 +379,7 @@
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
-> **Note:** Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview#foundational-chains).
+> **Note:** Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview/#foundational-chains).
 
 ---
 
@@ -434,7 +454,7 @@
 
 > **Note:** Endpoint only supported on all [Foundational Chains](https://goldrush.dev/chains/).
 
-Rebasing tokens (e.g. stETH, aTokens, cTokens) also supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview#foundational-chains).
+Rebasing tokens (e.g. stETH, aTokens, cTokens) also supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview/#foundational-chains).
 
 ---
 
@@ -575,19 +595,15 @@ Rebasing tokens (e.g. stETH, aTokens, cTokens) also supported on [Foundational C
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
-> **Note:** Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview#foundational-chains).
+> **Note:** Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview/#foundational-chains).
 
 #### Related guides
 
-    Understanding Web3 Wallets with GoldRush
+    How to get all token balances for a wallet: token balances API vs RPC
   
 
   
-    How to Get Bitcoin Balances and Transactions
-  
-
-  
-    Comparing GoldRush’s Token Balances API to RPC Providers
+    How to build a multi-chain crypto portfolio tracker with the GoldRush API
 
 ---
 
@@ -668,6 +684,229 @@ Querying historical snapshots via `block-height` or `date` is supported only
 
 Page size is either `100` (default) or `1000`.
 
+### What the Token Holders API returns
+
+The Token Holders API returns every address that holds an ERC-20 or ERC-721 token, with its balance, the token's total supply and decimals, and the block the list is from. One endpoint covers the latest holders and holders at any past block or date, on Ethereum, Base, Arbitrum, Polygon, BNB Smart Chain, Optimism and 10 more chains. It is available on every GoldRush plan, including the free trial, at `0.02` credits per holder returned.
+
+Use it for airdrop and reward snapshots, holder concentration and whale tracking, governance voting power at a snapshot block, token and NFT dashboards, and token gating.
+
+### Supported chains
+
+All 16 chains return the latest holders. The Foundational chains (Ethereum, Base, BNB Smart Chain, Polygon, Optimism and Gnosis) also return holders at a past block or date; on the others, `block-height` and `date` return a `400`. **Token Holders chain support** lists every chain with its `chainName` and chain ID.
+
+### Get every holder of a token
+
+Request 1,000 holders per page with `page-size=1000` and step `page-number` from `0` until `pagination.has_more` is `false`:
+
+```bash cURL
+curl -H "Authorization: Bearer $GOLDRUSH_API_KEY" \
+  "https://api.covalenthq.com/v1/eth-mainnet/tokens/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984/token_holders_v2/?page-size=1000&page-number=0"
+```
+
+```python Python
+import os
+import requests
+
+url = "https://api.covalenthq.com/v1/eth-mainnet/tokens/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984/token_holders_v2/"
+headers = {"Authorization": f"Bearer {os.environ['GOLDRUSH_API_KEY']}"}
+
+holders, page = [], 0
+while True:
+    resp = requests.get(url, headers=headers, params={"page-size": 1000, "page-number": page})
+    resp.raise_for_status()
+    data = resp.json()["data"]
+    holders += data["items"]
+    if not data["pagination"]["has_more"]:
+        break
+    page += 1
+
+print(f"{len(holders)} holders")
+```
+
+```javascript JavaScript
+const url =
+  "https://api.covalenthq.com/v1/eth-mainnet/tokens/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984/token_holders_v2/";
+const headers = { Authorization: `Bearer ${process.env.GOLDRUSH_API_KEY}` };
+
+const holders = [];
+for (let page = 0; ; page++) {
+  const res = await fetch(`${url}?page-size=1000&page-number=${page}`, { headers });
+  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+  const { data } = await res.json();
+  holders.push(...data.items);
+  if (!data.pagination.has_more) break;
+}
+console.log(`${holders.length} holders`);
+```
+
+```typescript TypeScript SDK
+import { GoldRushClient } from "@covalenthq/client-sdk";
+
+const client = new GoldRushClient(process.env.GOLDRUSH_API_KEY!);
+
+// The SDK pages through the whole list for you.
+const holders = [];
+for await (const page of client.BalanceService.getTokenHoldersV2ForTokenAddress(
+    "eth-mainnet",
+    "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+    { pageSize: 1000 },
+)) {
+    if (page.error) throw new Error(page.error_message ?? "request failed");
+    holders.push(...(page.data?.items ?? []));
+}
+console.log(`${holders.length} holders`);
+```
+
+### Count a token's holders
+
+`pagination.total_count` on any page is the number of holders, so one request with the default `page-size=100` answers "how many holders does this token have?" for at most `2` credits:
+
+```bash
+curl -s -H "Authorization: Bearer $GOLDRUSH_API_KEY" \
+  "https://api.covalenthq.com/v1/base-mainnet/tokens/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913/token_holders_v2/" \
+  | jq '.data.pagination.total_count'
+```
+
+### Get token holders at a past date or block
+
+Pass `date` (`YYYY-MM-DD`) or `block-height` to get every holder as of one block, a snapshot for an airdrop or a governance vote. Each item carries the `block_height` it is from, and the same request always returns the same holders.
+
+```bash
+curl -H "Authorization: Bearer $GOLDRUSH_API_KEY" \
+  "https://api.covalenthq.com/v1/eth-mainnet/tokens/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984/token_holders_v2/?date=2025-12-31&page-size=1000"
+```
+
+Past snapshots are served on the Foundational chains only. Elsewhere, call without `date` or `block-height` for the latest holders.
+
+### Track holder count over time
+
+Read `total_count` at a series of dates to chart holder growth. Each point is one request at the default `page-size=100`, so at most `2` credits per date:
+
+```python
+import os
+import requests
+
+url = "https://api.covalenthq.com/v1/eth-mainnet/tokens/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984/token_holders_v2/"
+headers = {"Authorization": f"Bearer {os.environ['GOLDRUSH_API_KEY']}"}
+
+for date in ["2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31"]:
+    resp = requests.get(url, headers=headers, params={"date": date})
+    resp.raise_for_status()
+    print(date, resp.json()["data"]["pagination"]["total_count"])
+```
+
+### Find the top holders and whales
+
+With the full list in hand (see [Get every holder of a token](#get-every-holder-of-a-token)), sort by balance for the top holders, or filter by a balance threshold for whales. Balances are raw integers at the token's decimals, so compare them as `BigInt`s:
+
+```javascript
+// holders: every item from the paging loop above
+const decimals = holders[0].contract_decimals;
+const supply = BigInt(holders[0].total_supply);
+const BURN = "0x000000000000000000000000000000000000dead";
+
+const ranked = holders
+  .filter((h) => h.address !== BURN)
+  .map((h) => ({ address: h.address, balance: BigInt(h.balance) }))
+  .sort((a, b) => (b.balance > a.balance) - (b.balance  s + h.balance, 0n) * 10_000n) / supply;
+
+// Whales: every holder with at least 1,000,000 tokens
+const threshold = 1_000_000n * 10n ** BigInt(decimals);
+const whales = ranked.filter((h) => h.balance >= threshold);
+```
+
+Take out addresses that can't move tokens, such as the `0x…dead` burn address, before measuring concentration. For Gini and HHI, see **Measuring token holder concentration**.
+
+### Example response
+
+Abridged to one item and the fields that matter here, from UNI holders on Ethereum on 31 December 2025 (balance rounded):
+
+```json
+{
+  "data": {
+    "chain_id": 1,
+    "chain_name": "eth-mainnet",
+    "items": [
+      {
+        "contract_decimals": 18,
+        "contract_name": "Uniswap",
+        "contract_ticker_symbol": "UNI",
+        "contract_address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "address": "0x1a9c8182c09f50c8318d769245bea52c32be35bc",
+        "balance": "269634857290000000000000000",
+        "total_supply": "1000000000000000000000000000",
+        "block_height": 24128884
+      }
+    ],
+    "pagination": {
+      "has_more": true,
+      "page_number": 0,
+      "page_size": 100,
+      "total_count": 386723
+    }
+  },
+  "error": false,
+  "error_message": null,
+  "error_code": null
+}
+```
+
+### Reading the response
+
+- **`balance` and `total_supply`** are raw integers at the token's decimals, sent as strings. Divide one by the other for a holder's share of supply. At 18 decimals they exceed JavaScript's safe integer range, so divide them as `BigInt`s.
+- **`contract_decimals`** scales a balance for display: `balance / 10^contract_decimals`.
+- **`block_height`** is the block the list is from. Store it with the data so a figure can be reproduced.
+- **`updated_at`** is when the response was generated, and `chain_tip_height` the chain's latest block at that time, so you can show how fresh the list is. By default the latest holders come from the last snapshot; pass `no-snapshot=true` to bypass it.
+- **`pagination`**: `total_count` is the number of holders, `has_more` is `false` on the last page, and `page-size` is `100` (default) or `1000`.
+
+### FAQ
+
+#### How do I get all holders of a token?
+
+Request `page-size=1000` and step `page-number` from `0` until `pagination.has_more` is `false`. The TypeScript SDK's `getTokenHoldersV2ForTokenAddress` does this for you as an async iterator.
+
+#### How many holders does a token have?
+
+Read `pagination.total_count` from any page. One request at the default page size costs at most `2` credits.
+
+#### How do I get the token holders of a token on Base?
+
+Use `base-mainnet` (or chain ID `8453`) as the chain and the token's contract address. Base is a Foundational chain, so `date` and `block-height` work there too.
+
+#### Can I get a token's holders at a past block or date?
+
+Yes, on the Foundational chains: pass `block-height` or `date`. On other chains those params return a `400`. **Token Holders chain support** lists both groups.
+
+#### How do I get the top holders of a token?
+
+Fetch every holder, then sort by `balance` (as `BigInt`) and take the first N. See [Find the top holders and whales](#find-the-top-holders-and-whales).
+
+#### Which chains does the Token Holders API support?
+
+Sixteen, including Ethereum, Base, Arbitrum, Polygon, BNB Smart Chain and Optimism. See **Token Holders chain support** for the full table with chain names and IDs.
+
+#### Is the Token Holders API free?
+
+It is on every plan, including the 14-day free trial with 25,000 credits: enough for 1,250,000 holders at `0.02` credits each.
+
+#### Does it work for NFTs?
+
+Yes. Pass an ERC-721 collection's contract address to get every address that holds at least one token in the collection.
+
+### Related
+
+- **Token Holders chain support**: which chains serve latest and past holders.
+- **Measuring token holder concentration (Gini & HHI)**: compute concentration metrics from a full holder list.
+- [Token Holders API overview](https://goldrush.dev/products/foundational-api/token-holders/): what you can build, pricing and how GoldRush compares.
+
+#### Related guides
+
+    How to get token holder data
+  
+
+  
+    How to create an NFT allowlist (whitelist)
+
 ---
 
 # Enhanced Bitcoin Support
@@ -696,7 +935,7 @@ For an excellent resource to understand HD wallets and derivation paths, see: [L
 
 ### API endpoints
 
-- [Get Bitcoin balances for HD address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-bitcoin-balances-for-hd-address)
-- [Get Bitcoin balance for non-HD address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-bitcoin-balance-for-address)
-- [Get historical Bitcoin balance for non-HD address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-historical-bitcoin-balance-for-address)
-- [Get transactions for Bitcoin non-HD address](https://goldrush.dev/docs/api-reference/foundational-api/transactions/get-transactions-for-bitcoin-address)
+- [Get Bitcoin balances for HD address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-bitcoin-balances-for-hd-address/)
+- [Get Bitcoin balance for non-HD address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-bitcoin-balance-for-address/)
+- [Get historical Bitcoin balance for non-HD address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-historical-bitcoin-balance-for-address/)
+- [Get transactions for Bitcoin non-HD address](https://goldrush.dev/docs/api-reference/foundational-api/transactions/get-transactions-for-bitcoin-address/)

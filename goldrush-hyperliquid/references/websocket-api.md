@@ -37,7 +37,7 @@
 | Multi-coin coverage with a fixed list of assets in one subscription | `l2BookDiff` with `coin: ["HYPE","BTC","ETH"]` |
 | Queue position, per-user flow attribution, microstructure analytics | `l4Book` |
 | Reconstruct an L2-style aggregated view but keep order-level detail | `l4Book` (aggregate client-side) |
-| OHLCV candles instead of raw book state | GraphQL `ohlcvCandlesForPair` (see `streaming.md`) |
+| OHLCV candles instead of raw book state | Info API `candleSnapshot` (see `info-api.md`) |
 
 ---
 
@@ -63,6 +63,8 @@ wss://hypercore.goldrushdata.com/ws?key=
 | Wire compatibility | n/a (it's the source) | Byte-for-byte |
 | Available channels | See [Hyperliquid Docs](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket) | See [Available subscriptions](#available-subscriptions) |
 
+For plans and pricing, see the [Hyperliquid API without rate limits](https://goldrush.dev/products/hyperliquid-api/) page. The public WebSocket's subscription cap and GoldRush's wildcard subscriptions are covered in **rate limits**.
+
 ## Available subscriptions
 
 ### Order book
@@ -74,6 +76,8 @@ Stream the Hyperliquid order book in real time - three channels, from aggregated
 | **`l2Book`** | `{"type": "l2Book", "coin": "BTC"}` | Real-time L2 order book snapshots - bids and asks aggregated by significant figures. `coin` is optional - omit it to stream every asset on one subscription. |
 | **`l2BookDiff`** | `{"type": "l2BookDiff", "coin": "HYPE"}` | GoldRush-native L2 diff transport - initial `Snapshot` per coin plus per-block `Updates` carrying only changed `{px, sz, n}` levels. `coin` accepts a single asset, an array of assets, or can be omitted to stream every asset. Not available on the public Hyperliquid WebSocket. |
 | **`l4Book`** | `{"type": "l4Book", "coin": "BTC"}` | GoldRush-native order-level book stream - initial `Snapshot` of every resting order plus per-block `Updates` with `order_statuses` and `book_diffs`. Exposes `user`, `oid`, `cloid`, `tif`, and trigger metadata per order. `coin` is required. Not available on the public Hyperliquid WebSocket. |
+
+Guides: **L2 order book** (snapshots), **L2 order book diffs** (every asset on one subscription) and **L4 order book** (order-level).
 
 ### Wallet activity
 
@@ -89,7 +93,7 @@ Stream the Hyperliquid order book in real time - three channels, from aggregated
 
 > **Note:** **Looking for `candle`, `trades`, `bbo`, or `allMids`?** These public Hyperliquid market-data channels aren't mirrored on the GoldRush WebSocket - use the GoldRush equivalents instead:
 
-  - **OHLCV candles** - the Info API **`candleSnapshot`** endpoint for historical candles, or the real-time **HIP-3** and **HIP-4** OHLCV recipes for candles across every HIP-3/HIP-4 market.
+  - **OHLCV candles** - the Info API **`candleSnapshot`** endpoint, which covers HIP-3 markets too.
   - **Trade tape** - **`allFills`** streams every fill on HyperCore (the global trade tape); **`userFills`** narrows it to specific wallets.
   - **Best bid/offer and mids** - derive top-of-book from **`l2Book`**, or read mark and mid prices for the full universe from **`metaAndAssetCtxs`**.
 
@@ -220,7 +224,7 @@ Most popular Hyperliquid SDKs accept a WebSocket base URL override - point them 
 
 ## Authentication
 
-The WebSocket API uses your standard GoldRush API key, passed as a `key` query parameter at connection time. The same key works against the **Foundational API** and the **Info API**. If you don't have one yet, [sign up here](https://goldrush.dev/platform/auth/register/).
+The Hyperliquid WebSocket API uses your standard GoldRush API key, passed as a `key` query parameter at connection time. The same key works against the **Foundational API** and the **Info API**. If you don't have one yet, [sign up here](https://goldrush.dev/platform/auth/register/).
 
 Never hardcode keys in source. Use environment variables or a secrets manager.
 
@@ -232,7 +236,7 @@ Never hardcode keys in source. Use environment variables or a secrets manager.
 
 ---
 
-The most popular Hyperliquid SDKs work against the GoldRush WebSocket API after a one-line URL override. Authentication is a `key` query parameter on the connection URL - no header injection is needed.
+The most popular Hyperliquid SDKs work against the GoldRush Hyperliquid WebSocket API after a one-line URL override. Authentication is a `key` query parameter on the connection URL - no header injection is needed.
 
 ## JavaScript / TypeScript: [`nomeida/hyperliquid`](https://github.com/nomeida/hyperliquid)
 
@@ -365,6 +369,8 @@ With no subscription limit, you can:
 - Open as many concurrent subscriptions as your client supports.
 - Multiplex hundreds of `l2Book` subscriptions on a single connection.
 - Track every active wallet, market, and asset from one process.
+
+Plans, pricing and a side-by-side comparison with the public API are on the [Hyperliquid API without rate limits](https://goldrush.dev/products/hyperliquid-api/) page. Polling REST instead? See **Hyperliquid Info API rate limits**.
 
 ## Wildcard subscriptions
 
@@ -565,7 +571,7 @@ Enterprise SLA, dedicated capacity, regional pinning, and on-prem options are al
 
 ---
 
-# WebSocket API Reference
+# Hyperliquid WebSocket API Reference
 
 ## allFills | Hyperliquid WebSocket API
 
@@ -578,7 +584,7 @@ Enterprise SLA, dedicated capacity, regional pinning, and on-prem options are al
 
 > **Note:** - GoldRush-native: No `wss://api.hyperliquid.xyz/ws` equivalent.
 - Filters `coin` and `aggregateByTime` are both optional. Omit `coin` to stream every market.
-- Live-only: No historical snapshot on subscribe. For windowed history, use the Info API [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time).
+- Live-only: No historical snapshot on subscribe. For windowed history, use the Info API [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time/).
 - Same per-fill shape as `userFills`; channel name in messages is `allFills`.
 
 Subscribe once and receive every fill on HyperCore as it executes, batched per block as `[address, fill]` tuples. Optional `coin` filter narrows the stream to a single market; `aggregateByTime` merges partial fills of the same order in a block.
@@ -746,14 +752,11 @@ stream real-time trade fills for one or more wallets as they execute on HyperCor
 
 subscribe to real-time liquidation fills of your users.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-19_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -768,7 +771,7 @@ _Last reviewed: 2026-06-19_
 
 > **Note:** - GoldRush-native: No `wss://api.hyperliquid.xyz/ws` equivalent.
 - Pass `builder` (string) for a single builder or `addresses` (string[]) for many. `aggregateByTime` optional.
-- Live-only: No historical snapshot on subscribe. For windowed history, use the Info API [`builderFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/builder-fills-by-time).
+- Live-only: No historical snapshot on subscribe. For windowed history, use the Info API [`builderFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/builder-fills-by-time/).
 - Same per-fill shape as `userFills`, plus `builder` and `builderFee` on every entry; channel name in messages is `builderFills`.
 
 Subscribe to one builder address (`builder`) or many (`addresses`) and receive every fill routed through those builders as they execute, batched per block as `[address, fill]` tuples. Each fill carries the matched `builder` address and the corresponding `builderFee`.
@@ -951,14 +954,11 @@ stream a global, market-wide feed of every liquidation fill on HyperCore.
 
 stream real-time trade fills for one or more wallets as they execute on HyperCore.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-19_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -1155,14 +1155,11 @@ stream a global, market-wide feed of every liquidation fill on HyperCore.
 
 stream real-time trade fills for one or more wallets as they execute on HyperCore.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-07-28_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -1181,7 +1178,7 @@ _Last reviewed: 2026-07-28_
 - When `coin` is omitted, the optional `marketTypes` filter selects which market families to include. It defaults to `["perp"]` only.
 - Pass `"marketTypes": ["spot"]`, or `"marketTypes":["outcome"]`, or a mix (e.g. `"marketTypes": ["perp","spot"]`), or use the wildcard `"marketTypes": ["*"]` to opt into spot, perps, outcome, and any future market types.
 - No 1000-subscription-per-IP cap - multiplex hundreds of `l2BookDiff` subscriptions on a single connection.
-- For OHLCV candles instead of raw book state, use the [Streaming API OHLCV streams](https://goldrush.dev/docs/api-reference/streaming-api/subscriptions/ohlcv-pairs-stream).
+- For OHLCV candles instead of raw book state, use the [Streaming API OHLCV streams](https://goldrush.dev/docs/api-reference/streaming-api/subscriptions/ohlcv-pairs-stream/).
 
 **Note:** When `coin` is omitted, a credit rate of `10` **credits per minute subscribed** is applied.
 
@@ -1298,13 +1295,17 @@ Send the same `subscription` body with `method: "unsubscribe"`:
   { "method": "subscribe",   "subscription": { "type": "l2BookDiff", "coin": ["BTC"] } }
   ```
 
+## Book depth
+
+`l2BookDiff` carries the **complete order book**: every resting price level on both sides, with no cap on the number of levels per side. Prices are at full precision. There are no `nLevels`, `nSigFigs` or `mantissa` parameters, so levels are never rounded or bucketed. Each level is one exact price, with `sz` the total size and `n` the number of orders resting at that price. For individual orders, use **`l4Book`**.
+
 ## Streamed messages
 
 Every message has `channel: "l2BookDiff"`. The `data` payload contains **exactly one** of two variants: a `Snapshot` (emitted once per subscribed coin, immediately after subscribe) or an `Updates` (emitted on each subsequent HyperCore block where the book for at least one subscribed coin changed).
 
 ### Initial snapshot
 
-After subscribe, the server emits one `Snapshot` message per coin currently in scope. For a single-coin subscription that is one message; for a list or wildcard subscription that is one message per asset. Each entry in `levels[0]` (bids) and `levels[1]` (asks) is an aggregated price level, sorted best-first.
+After subscribe, the server emits one `Snapshot` message per coin currently in scope. For a single-coin subscription that is one message; for a list or wildcard subscription that is one message per asset. Each snapshot is the complete book for that coin: every resting price level on both sides, at full price precision. Each entry in `levels[0]` (bids) and `levels[1]` (asks) is one exact price, with `sz` and `n` summed over the orders resting there, sorted best-first.
 
 ```json
 {
@@ -1394,14 +1395,11 @@ subscribe to GoldRush's order-level Hyperliquid book - initial snapshot of every
 
 subscribe to a strictly-ordered, diff-only order-level (L4) book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-16_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -1507,6 +1505,10 @@ Send the same `subscription` body with `method: "unsubscribe"`:
 
 > **Note:** Unsubscribe matches subscriptions by **exact body**. A subscription created with `coin: ["BTC", "ETH"]` is a different subscription from one created with `coin: "BTC"`. To narrow a multi-coin set, unsubscribe the original `coin` array in full, then resubscribe with the smaller list.
 
+## Book depth
+
+`l2BookDiff2` carries the **complete order book**: every resting price level on both sides, with no cap on the number of levels per side. Prices are at full precision. There are no `nLevels`, `nSigFigs` or `mantissa` parameters, so levels are never rounded or bucketed. Each level is one exact price, with `sz` the total size and `n` the number of orders resting at that price. For individual orders, use **`l4Book`**.
+
 ## Streamed messages
 
 Every message has `channel: "l2BookDiff2"` and a `data` payload containing an `Updates` batch (this stream never emits a `Snapshot`). An `Updates` batch is emitted on each HyperCore block where the book for at least one subscribed coin changed.
@@ -1590,7 +1592,9 @@ subscribe to GoldRush's order-level Hyperliquid book - initial snapshot of every
 
 subscribe to a strictly-ordered, diff-only order-level (L4) book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
 
@@ -1610,7 +1614,7 @@ See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
 - When `coin` is omitted, the optional `marketTypes` filter selects which market families to include. It defaults to `["perp"]` only.
 - Pass `"marketTypes": ["spot"]`, or `"marketTypes":["outcome"]`, or a mix (e.g. `"marketTypes": ["perp","spot"]`), or use the wildcard `"marketTypes": ["*"]` to opt into spot, perps, outcome, and any future market types.
 - No 1000-subscription-per-IP cap - multiplex hundreds of `l2Book` subscriptions on a single connection.
-- For OHLCV candles instead of raw book state, use the [Streaming API OHLCV streams](https://goldrush.dev/docs/api-reference/streaming-api/subscriptions/ohlcv-pairs-stream).
+- For OHLCV candles instead of raw book state, use the [Streaming API OHLCV streams](https://goldrush.dev/docs/api-reference/streaming-api/subscriptions/ohlcv-pairs-stream/).
 
 **Note:** When `coin` is omitted, a credit rate of `50` **credits per minute subscribed** is applied.
 
@@ -1629,7 +1633,7 @@ Send this JSON message after the connection is established:
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `method` | `string` | Yes | Always `"subscribe"`. |
-| `subscription` | `object` | Yes |  __RESPONSE_ROW__type	string	Always `"l2Book"`. __RESPONSE_ROW__coin	string	Asset symbol - e.g. `"BTC"`, `"ETH"`, `"@107"` for spot pairs. For HIP-3 markets, include the deployer prefix. Omit to receive snapshots for **all perp assets** (the default; see `marketTypes` to include spot or outcome markets). __RESPONSE_ROW__marketTypes	string[]	Optional. Selects which market families a wildcard subscription includes. **Only valid when `coin` is omitted.** **Defaults to `["perp"]`** - when omitted, only perp markets stream. Spot and outcome markets require explicit opt-in. Accepted values: - `"perp"` *(default)* - vanilla perps and HIP-3 deployer-perps (e.g. `BTC`, `ETH`, `HYPE`, `SOL`, `cash`, `abcd`, `USA500`). - `"spot"` - `@` spot markets and legacy spot pairs (e.g. `@1`, `@107` for HYPE spot, `PURR/USDC`). Not included by default. - `"outcome"` - HIP-4 prediction-market outcomes (e.g. `#700`, `#710`, `#741`). Not included by default. - `"*"` - every current type (`"perp"` + `"spot"` + `"outcome"`) and auto-opt-in to any future types the server adds. Mix and match in one subscription, e.g. `["perp", "outcome"]`. A second `subscribe` with a different `marketTypes` value **replaces** the previous filter rather than coexisting with it. __RESPONSE_ROW__nSigFigs	int	Significant figures used for price aggregation. One of `2`, `3`, `4`, `5`, or `null` for full precision. Defaults to `null`. __RESPONSE_ROW__mantissa	int	When `nSigFigs` is 5, controls the mantissa rounding. One of `1`, `2`, or `5`. Not allowed for other `nSigFigs` values.  |
+| `subscription` | `object` | Yes |  __RESPONSE_ROW__type	string	Always `"l2Book"`. __RESPONSE_ROW__coin	string	Asset symbol - e.g. `"BTC"`, `"ETH"`, `"@107"` for spot pairs. For HIP-3 markets, include the deployer prefix. Omit to receive snapshots for **all perp assets** (the default; see `marketTypes` to include spot or outcome markets). __RESPONSE_ROW__marketTypes	string[]	Optional. Selects which market families a wildcard subscription includes. **Only valid when `coin` is omitted.** **Defaults to `["perp"]`** - when omitted, only perp markets stream. Spot and outcome markets require explicit opt-in. Accepted values: - `"perp"` *(default)* - vanilla perps and HIP-3 deployer-perps (e.g. `BTC`, `ETH`, `HYPE`, `SOL`, `cash`, `abcd`, `USA500`). - `"spot"` - `@` spot markets and legacy spot pairs (e.g. `@1`, `@107` for HYPE spot, `PURR/USDC`). Not included by default. - `"outcome"` - HIP-4 prediction-market outcomes (e.g. `#700`, `#710`, `#741`). Not included by default. - `"*"` - every current type (`"perp"` + `"spot"` + `"outcome"`) and auto-opt-in to any future types the server adds. Mix and match in one subscription, e.g. `["perp", "outcome"]`. A second `subscribe` with a different `marketTypes` value **replaces** the previous filter rather than coexisting with it. __RESPONSE_ROW__nLevels	int	Price levels per side, best-first. At most `100`. Omit for the default of `20`; sending `20` explicitly is rejected, so leave it out instead. __RESPONSE_ROW__nSigFigs	int	Significant figures used for price aggregation. One of `2`, `3`, `4`, `5`, or `null` for full precision. Defaults to `null`. __RESPONSE_ROW__mantissa	int	When `nSigFigs` is 5, controls the mantissa rounding. One of `1`, `2`, or `5`. Not allowed for other `nSigFigs` values.  |
 
 ### Example
 
@@ -1713,6 +1717,10 @@ Send the same `subscription` body with `method: "unsubscribe"`:
   { "method": "subscribe",   "subscription": { "type": "l2Book", "coin": ["BTC"] } }
   ```
 
+## Book depth
+
+`l2Book` carries the **top of the book**, not the complete book: the best 20 price levels per side by default, up to 100 with `nLevels`. With `nSigFigs` set, prices are rounded into buckets. For every price level on both sides at full precision, use **`l2BookDiff`**.
+
 ## Streamed message
 
 Each message has `channel: "l2Book"` and a `data` payload with the current book snapshot for the subscribed coin.
@@ -1770,15 +1778,11 @@ subscribe to GoldRush's order-level Hyperliquid book - initial snapshot of every
 
 subscribe to a strictly-ordered, diff-only order-level (L4) book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-
-_Last reviewed: 2026-07-28_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -2007,7 +2011,9 @@ subscribe to real-time L2 order book (initial snapshot + diffs) for all Hyperliq
 
 subscribe to a diff-only L2 order book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
 
@@ -2027,7 +2033,7 @@ See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
 - `coin` is required. Unlike `l2Book` and `l2BookDiff`, you cannot omit `coin` to stream every asset. Open one subscription per asset.
 - Snapshot, then diffs. The first message is always a `Snapshot`; every message thereafter is an `Updates`. Clients must seed local book state from the snapshot and apply diffs from there. On reconnect, drop local state and re-seed from the next snapshot.
 - Per-order detail. Each entry exposes `user`, `oid`, `cloid`, `tif`, and trigger metadata - enabling queue-position reconstruction, per-trader flow attribution, and microstructure analytics that are not possible with `l2Book`.
-- See the [L4 Order Book recipe](https://goldrush.dev/docs/goldrush-hyperliquid/websocket-api/l4-book) for patterns to maintain book state, attribute flow by `user`, or reconstruct aggregated price levels.
+- See the [L4 Order Book recipe](https://goldrush.dev/docs/goldrush-hyperliquid/websocket-api/l4-book/) for patterns to maintain book state, attribute flow by `user`, or reconstruct aggregated price levels.
 
 **Note:** When `"coin":"BTC"` is used, a credit rate of `60` **credits per minute subscribed** is applied.
 
@@ -2289,15 +2295,11 @@ subscribe to a diff-only L2 order book stream with per-coin sequence numbers and
 
 subscribe to a strictly-ordered, diff-only order-level (L4) book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-
-_Last reviewed: 2026-11-02_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -2313,7 +2315,7 @@ _Last reviewed: 2026-11-02_
 > **Note:** - GoldRush-native:  No `wss://api.hyperliquid.xyz/ws` equivalent. The public WebSocket exposes per-wallet fills only; detecting liquidations there would require subscribing to every wallet and filtering.
 - Global stream: Every liquidation fill on HyperCore, across every wallet, on a single subscription. No `addresses` filter is accepted.
 - Every fill in this stream carries a non-null `liquidation` object. The rest of the payload mirrors `userFills`.
-- Live-only: No historical snapshot on subscribe. For historical liquidations, query the Streaming API [`HypercoreLedgerEvent`](https://goldrush.dev/docs/api-reference/streaming-api/types/hypercore-ledger-event) type.
+- Live-only: No historical snapshot on subscribe. For historical liquidations, query the Streaming API [`HypercoreLedgerEvent`](https://goldrush.dev/docs/api-reference/streaming-api/types/hypercore-ledger-event/) type.
 
 Subscribe with no addresses filter to receive every liquidation fill on HyperCore across every wallet, in real time. Same payload shape as `userFills`, with the `liquidation` object populated (with `liquidatedUser`, `markPx`, `method`) on every entry.
 
@@ -2468,14 +2470,11 @@ stream real-time trade fills for one or more wallets as they execute on HyperCor
 
 subscribe to real-time liquidation fills of your users.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-16_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -2491,7 +2490,7 @@ _Last reviewed: 2026-06-16_
 > **Note:** - Wire-compatible with `wss://api.hyperliquid.xyz/ws` `orderUpdates` subscription - same channel name, same per-update shape.
 - Up to 1,000 wallet addresses per subscription. Use `addresses` (string[]); aliases `user`(string) and `users` (string[]) are also accepted.
 - Messages are batched per HyperCore block; each push carries one or more `updates` entries, each with its own `user` field. Subscribe many wallets and receive one push per block containing every matching wallet’s events.
-- Live-only — no historical snapshot of resting orders on subscribe. For the current resting-order set, use the Info API  [`frontendOpenOrders`](https://goldrush.dev/docs/api-reference/hyperliquid-info/frontend-open-orders). For historical fills, use [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time).
+- Live-only — no historical snapshot of resting orders on subscribe. For the current resting-order set, use the Info API  [`frontendOpenOrders`](https://goldrush.dev/docs/api-reference/hyperliquid-info/frontend-open-orders/). For historical fills, use [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time/).
 - No 1,000-subscription-per-IP cap. Multiplex many `orderUpdates` subscriptions on a single connection.
 
 Subscribe to one or more wallets and receive their live order status updates the moment they change when an order is placed, filled, canceled, or rejected. The server batches one push per HyperCore block, carrying every matching update as an `updates` array of objects, each tagged with the originating `user`.
@@ -2672,14 +2671,11 @@ stream real-time trade fills for one or more wallets as they execute on HyperCor
 
 subscribe to a strictly-ordered, diff-only order-level (L4) book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-18_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -2878,14 +2874,11 @@ subscribe to real-time liquidation fills of your users.
 
 stream real-time order lifecycle events (placements, fills, cancels, and rejections) for one or more wallets on HyperCore.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-16_
-
-{/* generated:hl-footer-end */}
 
 ---
 
@@ -2901,7 +2894,7 @@ _Last reviewed: 2026-06-16_
 > **Note:** - Wire-compatible with `wss://api.hyperliquid.xyz/ws` `userNonFundingLedgerUpdates`subscription - same channel name, same `delta` shape per event.
 - Up to 1,000 wallet addresses per subscription. Use `addresses` (string[]); aliases `user`(string) and `users` (string[]) are also accepted.
 - Covers everything that moves USDC or token balances except funding payments - deposits, withdrawals, transfers, liquidations, vault actions, staking, rewards.
-- Live-only: `isSnapshot` is always `false` on this transport. For windowed history, use the Info API [`userNonFundingLedgerUpdates`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-non-funding-ledger-updates).
+- Live-only: `isSnapshot` is always `false` on this transport. For windowed history, use the Info API [`userNonFundingLedgerUpdates`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-non-funding-ledger-updates/).
 
 Subscribe to one or more wallets and receive every non-funding ledger event in real time: deposits, withdrawals, transfers, liquidations, vault deposits/withdrawals, staking, rewards, and more. Each push carries a list of `{time, hash, delta}` entries where `delta.type` identifies the event class and the remaining `delta` fields are type-specific.
 
@@ -3081,21 +3074,18 @@ stream real-time order lifecycle events (placements, fills, cancels, and rejecti
 
 subscribe to a strictly-ordered, diff-only order-level (L4) book stream with per-coin sequence numbers and a server epoch for gap detection.
 
-See all Hyperliquid endpoints: **Overview hub** · **WebSocket API reference**
+See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
-
-{/* generated:hl-footer-start */}
-_Last reviewed: 2026-06-17_
-
-{/* generated:hl-footer-end */}
 
 ---
 
 
 # Recipes
 
-The `l2Book` channel on `wss://hypercore.goldrushdata.com/ws?key=` is wire-equal to the public Hyperliquid feed but with `coin` made optional and the per-IP subscription cap removed. This recipe shows how to turn that stream into common trading and analytics building blocks. For the raw subscription shape see the **`l2Book` reference**; for the connection model see the **WebSocket API overview**.
+The `l2Book` channel on `wss://hypercore.goldrushdata.com/ws?key=` is wire-equal to the public Hyperliquid feed but with `coin` made optional and the per-IP subscription cap removed. This recipe shows how to turn that stream into common trading and analytics building blocks. For the raw subscription shape see the **`l2Book` reference**; for the connection model see the **Hyperliquid WebSocket API overview**. To track many coins with less bandwidth, use the **L2 order book diff stream**, which sends only the price levels that changed each block; for order-level detail, see the **L4 order book guide**.
 
 ## What you get
 
@@ -3233,13 +3223,15 @@ function connect() {
 ## Related
 
 - **`l2Book` API reference** - full subscription and message schema.
-- **WebSocket API overview** - endpoint URL, auth, and limits.
+- **L2 order book diff guide** - the same book as per-block diffs, for one coin, a list, or every asset.
+- **L4 order book guide** - order-level book with `user`, `oid`, and `cloid` per resting order.
+- **Hyperliquid WebSocket API overview** - endpoint URL, auth, and limits.
 - **`clearinghouseState`** - pair the live book with per-account position and margin state.
-- **HIP-3 markets OHLCV recipe** - candles instead of raw book state.
+- **`candleSnapshot`** - candles instead of raw book state.
 
 ---
 
-The `l2BookDiff` channel on `wss://hypercore.goldrushdata.com/ws?key=` is a GoldRush-exclusive stream - it has no equivalent on `wss://api.hyperliquid.xyz/ws`. After subscribing, the server emits one `Snapshot` per subscribed coin, then per-block `Updates` carrying only the price levels that changed. The shape per level is the same `{px, sz, n}` you already get from `l2Book`, so book-state code only needs to learn how to apply diffs - and `coin` accepts a single asset, a list, or can be omitted to stream every asset on one subscription. For the raw subscription shape see the **`l2BookDiff` reference**; for the connection model see the **WebSocket API overview**.
+The `l2BookDiff` channel on `wss://hypercore.goldrushdata.com/ws?key=` is a GoldRush-exclusive stream - it has no equivalent on `wss://api.hyperliquid.xyz/ws`. After subscribing, the server emits one `Snapshot` per subscribed coin, then per-block `Updates` carrying only the price levels that changed. The shape per level is the same `{px, sz, n}` you already get from `l2Book`, so book-state code only needs to learn how to apply diffs - and `coin` accepts a single asset, a list, or can be omitted to stream every asset on one subscription. For the raw subscription shape see the **`l2BookDiff` reference**; for the connection model see the **Hyperliquid WebSocket API overview**.
 
 ## What you get
 
@@ -3416,11 +3408,13 @@ function bestLevels(book: Book) {
 - **`l2BookDiff` API reference** - full subscription, snapshot, and update schema.
 - **`l2Book` reference** - full-snapshot transport when diff replay isn't desirable.
 - **`l4Book` reference** - order-level stream with `user`, `oid`, `cloid`, `tif`, and trigger metadata.
-- **WebSocket API overview** - endpoint URL, auth, and limits.
+- **L2 order book guide** - patterns on full snapshots: top of book, depth-weighted mid, slippage, heatmaps.
+- **L4 order book guide** - queue position and per-trader flow from order-level data.
+- **Hyperliquid WebSocket API overview** - endpoint URL, auth, and limits.
 
 ---
 
-The `l4Book` channel on `wss://hypercore.goldrushdata.com/ws?key=` is a GoldRush-exclusive stream - it has no equivalent on `wss://api.hyperliquid.xyz/ws`. After subscribing, the server sends a single `Snapshot` of every resting order, then per-block `Updates` carrying lifecycle events and per-order book changes. Each order arrives with its `user`, `oid`, `cloid`, `tif`, and trigger metadata, so you can reconstruct queue position and price-time priority, attribute flow to specific wallets, and run microstructure analytics that `l2Book`'s aggregated `{px, sz, n}` view hides. For the raw subscription shape see the **`l4Book` reference**; for the connection model see the **WebSocket API overview**.
+The `l4Book` channel on `wss://hypercore.goldrushdata.com/ws?key=` is a GoldRush-exclusive stream - it has no equivalent on `wss://api.hyperliquid.xyz/ws`. After subscribing, the server sends a single `Snapshot` of every resting order, then per-block `Updates` carrying lifecycle events and per-order book changes. Each order arrives with its `user`, `oid`, `cloid`, `tif`, and trigger metadata, so you can reconstruct queue position and price-time priority, attribute flow to specific wallets, and run microstructure analytics that `l2Book`'s aggregated `{px, sz, n}` view hides. For the raw subscription shape see the **`l4Book` reference**; for the connection model see the **Hyperliquid WebSocket API overview**.
 
 ## What you get
 
@@ -3629,6 +3623,7 @@ For the rest of the model - what counts as one subscription, why reconnects are 
 
 - **`l4Book` API reference** - full subscription, snapshot, and update schema.
 - **`l2Book` reference** - aggregated price-level snapshots when per-order detail isn't needed.
-- **WebSocket API overview** - endpoint URL, auth, and limits.
+- **L2 order book guide** and **L2 order book diff guide** - the aggregated book as snapshots or as per-block diffs.
+- **Hyperliquid WebSocket API overview** - endpoint URL, auth, and limits.
 - **Billing** - the whole-minute model shared by every WebSocket channel.
 - **`clearinghouseState`** - pair per-user resting orders with position and margin state.

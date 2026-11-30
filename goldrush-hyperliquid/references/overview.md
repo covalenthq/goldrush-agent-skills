@@ -18,8 +18,7 @@
 | Surface | What it provides |
 |---------|------------------|
 | Info API | Drop-in replacement for `POST /info` (58 current types, including `activeAssetData`, `outcomeMeta`, and GoldRush-native `batchClearinghouseState`/`batchSpotClearinghouseState`; unsupported types return a JSON error) |
-| WebSocket API | Drop-in replacement for `wss://api.hyperliquid.xyz/ws` at `wss://hypercore.goldrushdata.com/ws?key=<KEY>`. No 1000-subscription-per-IP cap. Channels: `l2Book` (aggregated, optional `coin`), `l2BookDiff` (GoldRush-native L2 snapshot + per-block diffs, single coin / list / wildcard), `l4Book` (GoldRush-native order-level snapshot + per-block diffs) |
-| Real-time GraphQL streams | Real-time `walletTxs`, `ohlcvCandlesForPair`, `ohlcvCandlesForToken` |
+| Hyperliquid WebSocket API | Drop-in replacement for `wss://api.hyperliquid.xyz/ws` at `wss://hypercore.goldrushdata.com/ws?key=<KEY>`. No 1000-subscription-per-IP cap. Channels: `l2Book` (aggregated, optional `coin`), `l2BookDiff` (GoldRush-native L2 snapshot + per-block diffs, single coin / list / wildcard), `l4Book` (GoldRush-native order-level snapshot + per-block diffs) |
 | Foundational API | HyperEVM (chain `999`) token balances, transfers, NFTs, gas |
 
 ---
@@ -35,13 +34,16 @@ Every data type (fill, order, trade, funding, and ledger event) from that block 
 
 Drop-in replacement for both the public `/info` REST API and `/ws` WebSocket. Change one URL to remove rate limits and unlock more data. Hosted at `hypercore.goldrushdata.com`.
 
-### Real-time Streaming
-
-Wallet firehose, OHLCV for every HIP-3 and HIP-4 market the moment it goes live, and pre-decoded liquidations and vault events.
-
 ### HyperEVM coverage
 
 Token balances, transfers, approvals, NFTs, and gas for HyperEVM - same shape as every other EVM chain on GoldRush.
+
+## Hyperliquid API, Trader Tracker and Backtester
+
+These docs cover every endpoint and stream. For a side-by-side comparison with the public API, the live trade feed and how to start free, see the [Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/) product page. Two Pro tools run on the same GoldRush API key:
+
+- **[Hyperliquid whale and wallet tracker](https://goldrush.dev/products/hyperliquid-trader-tracker/)** - group every wallet with an open perp position into PnL cohorts, see which way each cohort leans, and open any address as a live trader profile.
+- **[Crypto strategy backtester](https://goldrush.dev/products/crypto-strategy-backtester/)** - describe a strategy or paste Pine Script, then backtest it on Hyperliquid candles.
 
 ## Drop-in coverage: REST + WebSocket
 
@@ -54,7 +56,7 @@ GoldRush replaces **both** of Hyperliquid's public surfaces with a single host -
 
 Drop-in replacement for `POST https://api.hyperliquid.xyz/info`. 17 wire-compatible `type` values plus GoldRush-native batch endpoints (`batchClearinghouseState`, `batchSpotClearinghouseState`) for up to 50 wallets per call.
 
-### WebSocket API
+### Hyperliquid WebSocket API
 
 Drop-in replacement for `wss://api.hyperliquid.xyz/ws` with no 1000-subscription-per-IP cap. Subscribe to `l2Book` (aggregated snapshots - omit `coin` to stream **every asset** on one subscription), the GoldRush-native `l2BookDiff` (snapshot plus per-block diffs of changed `{px, sz, n}` levels - accepts a single coin, a list, or wildcard), or the GoldRush-native `l4Book` (per-order snapshot plus per-block diffs with `user`, `oid`, `cloid`, and trigger metadata exposed).
 
@@ -95,7 +97,7 @@ Already using `api.hyperliquid.xyz/info`? Change the URL and add one header.
 
 ### Watch wallets
 
-Subscribe to thousands of HyperCore wallets in one connection.
+Stream live fills for up to 1,000 HyperCore wallets per subscription.
 
 ### Fan out across many wallets
 
@@ -103,7 +105,7 @@ Fetch account state for up to 50 wallets in one call.
 
 ## All Hyperliquid endpoints
 
-Every Hyperliquid endpoint reference page, grouped by surface. The **Info API** and **WebSocket API** overviews cover each `type` in context; the full index below links straight to every endpoint's request/response schema.
+Every Hyperliquid endpoint reference page, grouped by surface. The **Info API** and **Hyperliquid WebSocket API** overviews cover each `type` in context; the full index below links straight to every endpoint's request/response schema.
 
 ---
 
@@ -186,52 +188,35 @@ Side-by-side examples in JS, Python, and cURL - including how to point existing 
 
 ## 2. Stream wallet activity
 
-Subscribe to one or many HyperCore wallets in real time over WebSocket. Pre-decoded events include fills with liquidation context, funding payments, vault actions, and 20+ ledger subtypes.
+Subscribe to one or many HyperCore wallets in real time over the GoldRush WebSocket. The `userFills` channel takes up to 1,000 wallet addresses per subscription, and there is no per-IP subscription cap, so you can open as many subscriptions as you need on one connection.
 
-```typescript GoldRush SDK
-import { GoldRushClient } from "@covalenthq/client-sdk";
+```typescript TypeScript
+import WebSocket from "ws";
 
-const client = new GoldRushClient(process.env.GOLDRUSH_API_KEY);
-
-const SUBSCRIPTION_QUERY = `
-  subscription {
-    walletTxs(
-      wallet_addresses: ["0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00"]
-      chain_name: HYPERCORE_MAINNET
-    ) {
-      tx_hash
-      block_signed_at
-      decoded_details {
-        ... on HypercoreFillTransaction {
-          coin
-          side
-          price
-          size
-          closed_pnl
-          liquidation { method liquidated_user market_price }
-        }
-        ... on HypercoreFundingEvent { coin funding_rate funding_amount }
-      }
-    }
-  }
-`;
-
-client.StreamingService.rawQuery(
-  SUBSCRIPTION_QUERY,
-  {},
-  {
-    next: (data) => console.log(JSON.stringify(data, null, 2)),
-    error: (err) => console.error(err),
-    complete: () => console.log("done"),
-  }
+const ws = new WebSocket(
+  `wss://hypercore.goldrushdata.com/ws?key=${process.env.GOLDRUSH_API_KEY}`,
 );
+
+ws.on("open", () => {
+  ws.send(JSON.stringify({
+    method: "subscribe",
+    subscription: {
+      type: "userFills",
+      addresses: ["0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00"],
+    },
+  }));
+});
+
+ws.on("message", (raw) => console.log(raw.toString()));
 ```
 
-```bash Install
-npm install @covalenthq/client-sdk
+```bash wscat
+wscat -c "wss://hypercore.goldrushdata.com/ws?key=$GOLDRUSH_API_KEY"
+
+> {"method":"subscribe","subscription":{"type":"userFills","addresses":["0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00"]}}
 ```
 
-The `walletTxs` subscription has zero rate limits and scales to thousands of concurrent wallet subscriptions per connection. See **Wallet firehose** for the full pattern.
+For ledger activity (deposits, withdrawals, vault actions, staking) subscribe to **`userNonFundingLedgerUpdates`**; for a market-wide liquidation feed, **`liquidationFills`**. Full reference: **`userFills`**.
 
 ---
 
@@ -291,17 +276,13 @@ For batches larger than 50, issue multiple calls. Use cases: portfolio dashboard
 ## What's next
 
 
-### WebSocket API
+### Hyperliquid WebSocket API
 
 Drop-in `wss://` replacement with `l2Book`, `l2BookDiff`, and the GoldRush-native `l4Book` order-level stream. No per-IP subscription cap.
 
-### HIP-3 markets
+### Info API
 
-Real-time OHLCV for every builder-deployed perp market - equities, commodities, niche assets.
-
-### Liquidations & vault events
-
-Pre-decoded `LedgerLiquidation`, `LedgerVaultDeposit`, `LedgerVaultWithdraw`, and 17 more subtypes.
+Every supported `/info` type, including candles, funding history, and GoldRush-native batch endpoints.
 
 ### Live analytics
 
