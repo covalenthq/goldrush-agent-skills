@@ -779,7 +779,7 @@ Isolate issues from your application code by testing directly:
   
 ### Monitor credit usage
 
-Track your API credit consumption on the [GoldRush Platform dashboard](https://goldrush.dev/platform) to avoid unexpected `402` errors.
+Track your API credit consumption on the [GoldRush Platform dashboard](https://goldrush.dev/platform/) to avoid unexpected `402` errors.
 
   
 ### Contact support for persistent server-side errors
@@ -824,7 +824,7 @@ Yes. The credential you need depends on the product:
 
 - **API key** (read-only) - covers the Foundational API, CLI, and x402.
 
-It's available on the [GoldRush platform](https://goldrush.dev/platform) once you sign up.
+It's available on the [GoldRush platform](https://goldrush.dev/platform/) once you sign up.
 
 ### If a client asks how to verify that GoldRush API is real-time or low-latency, how can we demonstrate or prove that?
 
@@ -875,7 +875,7 @@ You can start with Vibe Coding and upgrade to Professional as your project scale
 
 ### Can I upgrade from Vibe Coding to Professional?
 
-Yes. You can upgrade at any time from the [GoldRush platform](https://goldrush.dev/platform). Your API key stays the same, so no code changes are needed.
+Yes. You can upgrade at any time from the [GoldRush platform](https://goldrush.dev/platform/). Your API key stays the same, so no code changes are needed.
 
 ### Does GoldRush support Hyperliquid?
 
