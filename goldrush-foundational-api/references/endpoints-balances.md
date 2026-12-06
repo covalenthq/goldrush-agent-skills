@@ -1,4 +1,7 @@
-# Balance Endpoints
+---
+title: "Balance Endpoints (goldrush-foundational-api skill reference)"
+description: "Balance Endpoints: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Bitcoin Balance API
 
@@ -67,6 +70,8 @@
 **Processing:** Realtime
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+**Related Bitcoin endpoints:** **Bitcoin HD Wallet Balance API** · **Historical Bitcoin Balance API** · **Bitcoin Transaction History API** · **Bitcoin chain overview**
 
 #### Related guides
 
@@ -146,6 +151,8 @@
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
 > **Note:** Requests that return status 200 and no data cost 0.1 credits.
+
+**Related Bitcoin endpoints:** **Bitcoin Balance API** · **Historical Bitcoin Balance API** · **Bitcoin Transaction History API** · **Bitcoin chain overview**
 
 #### Related guides
 
@@ -316,6 +323,8 @@
 **Processing:** Realtime
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+**Related Bitcoin endpoints:** **Bitcoin HD Wallet Balance API** · **Bitcoin Balance API** · **Bitcoin Transaction History API** · **Bitcoin chain overview**
 
 ---
 

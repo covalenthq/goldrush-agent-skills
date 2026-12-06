@@ -1,4 +1,7 @@
-# Utility Endpoints
+---
+title: "Utility Endpoints (goldrush-foundational-api skill reference)"
+description: "Utility Endpoints: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Block API
 

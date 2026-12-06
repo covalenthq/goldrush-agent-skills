@@ -1,4 +1,7 @@
-# GoldRush CLI
+---
+title: "GoldRush CLI (goldrush-cli skill reference)"
+description: "GoldRush CLI: a reference file of the goldrush-cli Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Reference
 

@@ -1,4 +1,7 @@
-# GoldRush x402 Overview
+---
+title: "GoldRush x402 Overview (goldrush-x402 skill reference)"
+description: "GoldRush x402 Overview: a reference file of the goldrush-x402 Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Reference
 

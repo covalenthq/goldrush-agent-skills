@@ -1,4 +1,7 @@
-# GoldRush Foundational API Overview
+---
+title: "GoldRush Foundational API Overview (goldrush-foundational-api skill reference)"
+description: "GoldRush Foundational API Overview: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Reference
 
@@ -42,6 +45,20 @@ NFT and ERC20 token allowances, including value-at-risk.
 ### Block Explorer API
 
 Block details, event logs by contract address or topic hash, gas prices, token prices & holders.
+
+## Endpoints by use case
+
+| You want | Endpoint |
+|---|---|
+| Every holder of an ERC-20 or NFT, now or at a past block height | [Token Holders API](https://goldrush.dev/products/foundational-api/token-holders/) |
+| Token balances for a wallet on one chain | **Token Balance API** |
+| A wallet's balances across many chains in one call | **Multichain Wallet Balance API** |
+| Token prices by date | **Historical Token Price API** |
+| NFTs held by a wallet | **NFT Wallet API** |
+| Balances of the child addresses of an xpub, ypub or zpub wallet | **Bitcoin HD Wallet Balance API** |
+| Everything GoldRush serves for Bitcoin | **Bitcoin API** and **Enhanced Bitcoin support** |
+
+Every endpoint's credit cost, chain coverage and the NFT API are on the [Foundational API product page](https://goldrush.dev/products/foundational-api/).
 
 ---
 

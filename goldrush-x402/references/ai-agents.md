@@ -1,4 +1,7 @@
-# x402 for AI Agents
+---
+title: "x402 for AI Agents (goldrush-x402 skill reference)"
+description: "x402 for AI Agents: a reference file of the goldrush-x402 Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Agent Workflow
 

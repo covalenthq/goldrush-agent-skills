@@ -1,4 +1,7 @@
-# Workflows & Decision Trees
+---
+title: "Workflows & Decision Trees (goldrush-foundational-api skill reference)"
+description: "Workflows & Decision Trees: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Decision Tree
 

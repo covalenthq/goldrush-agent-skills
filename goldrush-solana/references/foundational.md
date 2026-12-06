@@ -1,4 +1,7 @@
-# GoldRush Foundational API on Solana
+---
+title: "GoldRush Foundational API on Solana (goldrush-solana skill reference)"
+description: "GoldRush Foundational API on Solana: a reference file of the goldrush-solana Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Critical Rules
 

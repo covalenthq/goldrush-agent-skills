@@ -1,4 +1,7 @@
-# x402 Endpoints
+---
+title: "x402 Endpoints (goldrush-x402 skill reference)"
+description: "x402 Endpoints: a reference file of the goldrush-x402 Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Discovery Endpoints (Free)
 

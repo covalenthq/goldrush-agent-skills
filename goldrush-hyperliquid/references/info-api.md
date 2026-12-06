@@ -1,4 +1,7 @@
-# Hyperliquid Info API
+---
+title: "Hyperliquid Info API (goldrush-hyperliquid skill reference)"
+description: "Hyperliquid Info API: a reference file of the goldrush-hyperliquid Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Available Types (today)
 
@@ -514,7 +517,7 @@ For wallet-level real-time updates without polling at all, use the WebSocket **`
 
 ### One exception: whole-exchange snapshots
 
-**`perpSnapshots`** returns every open perp position on Hyperliquid, up to 10 to 15 MB per call, so it is limited to **5 calls per 10 minutes per API key**. Over the limit it returns `429 {"error":"too_many_requests"}` with a `Retry-After` header. A new snapshot only appears about every 12 minutes, so poll the free **`perpSnapshotTimestamp`** and call `perpSnapshots` only when its `snapshot_id` changes. Every other `/info` type stays unlimited.
+**`perpSnapshots`** returns every open perp position on Hyperliquid, about 24 MB for the whole exchange, so it is limited to **5 calls per 10 minutes per API key**. Over the limit it returns `429 {"error":"too_many_requests"}` with a `Retry-After` header. A new snapshot only appears about every 12 minutes, so poll the free **`perpSnapshotTimestamp`** and call `perpSnapshots` only when its `snapshot_id` changes. Every other `/info` type stays unlimited.
 
 ## How caching works
 
@@ -698,6 +701,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-08_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## allMids | Hyperliquid Info API
@@ -819,6 +828,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -954,6 +969,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -1217,6 +1238,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-06-13_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## batchSpotClearinghouseState | Hyperliquid Info API
@@ -1438,6 +1465,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-05-21_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## borrowLendUserState | Hyperliquid Info API
@@ -1587,6 +1620,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-05_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -1762,6 +1801,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## builderFills | Hyperliquid Info API
@@ -1929,6 +1974,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -2114,6 +2165,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## clearinghouseState | Hyperliquid Info API
@@ -2294,6 +2351,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## delegations | Hyperliquid Info API
@@ -2417,11 +2480,21 @@ fetch a user’s current HYPE staking position.
 
 get a one-shot snapshot of a user's HYPE staking position for dashboards and portfolio overviews.
 
+### stakingEvents
+
+query HYPE staking events across all users - delegations, undelegations, staking deposits and withdrawals - filtered by user,…
+
 See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -2552,15 +2625,21 @@ get a one-shot snapshot of a user's HYPE staking position for dashboards and por
 
 list a user’s active HYPE staking delegations.
 
-### fundingHistory
+### stakingEvents
 
-fetch a coin’s historical funding rates and premiums over a time window for funding analytics and basis strategies.
+query HYPE staking events across all users - delegations, undelegations, staking deposits and withdrawals - filtered by user,…
 
 See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -2687,11 +2766,21 @@ get a one-shot snapshot of a user's HYPE staking position for dashboards and por
 
 list a user’s active HYPE staking delegations.
 
+### stakingEvents
+
+query HYPE staking events across all users - delegations, undelegations, staking deposits and withdrawals - filtered by user,…
+
 See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -2811,15 +2900,21 @@ fetch a user’s current HYPE staking position.
 
 list a user’s active HYPE staking delegations.
 
-### userPnlSummary
+### stakingEvents
 
-fetch one aggregate PnL summary for a wallet - realized PnL, win/loss rate, volume, fees, funding, active days, and traded pairs.
+query HYPE staking events across all users - delegations, undelegations, staking deposits and withdrawals - filtered by user,…
 
 See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -2940,6 +3035,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -3079,6 +3180,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -3255,6 +3362,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## fundingHistory | Hyperliquid Info API
@@ -3396,6 +3509,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -3544,6 +3663,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -3835,6 +3960,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-06-16_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -4161,6 +4292,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## liquidatable | Hyperliquid Info API
@@ -4177,6 +4314,7 @@ The Hyperliquid info endpoint with `type: "liquidatable"` is used to list accoun
 > **Note:** - Wire-equal to `POST api.hyperliquid.xyz/info` with `{"type": "liquidatable"}`.
 - Global, non-user-keyed: it takes no `user` field and returns the accounts that are liquidatable at the instant of the call.
 - The array is frequently empty - eligible accounts are typically liquidated the moment they cross the threshold, so a point-in-time snapshot rarely catches an open candidate.
+- To see positions approaching liquidation before they qualify, use [perpSnapshots](https://goldrush.dev/docs/api-reference/hyperliquid-info/perp-snapshots/): it returns every open perp position on Hyperliquid with its liquidation price, from a snapshot taken about every 12 minutes.
 
 Returns the set of accounts currently eligible for liquidation across HyperCore. This is a global, non-user-keyed type: a single snapshot shared across all callers. Because eligible accounts are liquidated almost immediately, the result is usually an empty array.
 
@@ -4282,6 +4420,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-12-01_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -4411,6 +4555,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## maxBuilderFee | Hyperliquid Info API
@@ -4537,6 +4687,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## maxMarketOrderNtls | Hyperliquid Info API
@@ -4659,6 +4815,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -4828,6 +4990,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## meta | Hyperliquid Info API
@@ -4974,6 +5142,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## openOrders | Hyperliquid Info API
@@ -4990,7 +5164,7 @@ The Hyperliquid info endpoint with `type: "openOrders"` is used to list a user�
 > **Note:** - Wire-equal to `POST api.hyperliquid.xyz/info` with `{"type": "openOrders", "user": "..."}`.
 - For orders enriched with trigger metadata, TP/SL flags, and the human-readable order type shown in the Hyperliquid web UI, use [`frontendOpenOrders`](https://goldrush.dev/docs/api-reference/hyperliquid-info/frontend-open-orders/) instead.
 - The optional `dex` field scopes the query to a HIP-3 builder DEX; the empty string (default) returns orders on the canonical Hyperliquid perp DEX.
-- For a real-time stream of order placement and cancellation events, subscribe to [`walletTxs`](https://goldrush.dev/docs/goldrush-hyperliquid/streaming/wallet-firehose/).
+- For a real-time stream of order placement and cancellation events, subscribe to [`orderUpdates`](https://goldrush.dev/docs/api-reference/hyperliquid-websocket/order-updates/).
 
 Returns a single user’s currently resting open orders as compact rows: coin, side, limit price, remaining size, order id, placement timestamp, original size, and client order id. This is the lightweight variant - reach for frontendOpenOrders when you also need trigger conditions, reduce-only / position-TP-SL flags, and the human-readable order type.
 
@@ -5113,6 +5287,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -5275,6 +5455,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## outcomeMeta | Hyperliquid Info API
@@ -5412,6 +5598,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-12-04_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## perpDeployAuctionStatus | Hyperliquid Info API
@@ -5536,6 +5728,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -5665,6 +5863,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -5800,6 +6004,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-12-04_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## perpSnapshotTimestamp | Hyperliquid Info API
@@ -5927,6 +6137,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -6066,7 +6282,7 @@ console.log(btc.snapshotId, btc.positions.length, "open BTC positions");
 
 ## Response
 
-The default response is **binary**, in the standard `perpSnapshots` format: zstd-compressed MessagePack, one chunk per market. A whole-exchange snapshot is about 10 to 15 MB compressed, which is why the format is binary.
+The default response is **binary**, in the standard `perpSnapshots` format: zstd-compressed MessagePack, one chunk per market. A whole-exchange response (`["ALL:ALL_DEXES"]`) was 24.3 MB compressed on 2026-11-30 (388,681 positions on 357 markets), which is why the format is binary. Ask only for the markets you need.
 
 Every `200` carries these headers:
 
@@ -6084,6 +6300,8 @@ Every `200` carries these headers:
 | 0, or 2 and more | `Content-Type: application/octet-stream`, `x-payload-format: multi-zstd`, `x-compression: inner-zstd` | `[count: u32][len_1: u32][chunk_1][len_2: u32][chunk_2]…`, every `u32` little-endian |
 
 A request that resolves to zero markets returns `200` with a `multi-zstd` body whose `count` is `0`, and it is billed.
+
+> **Warning:** A one-market body can reach your client already decoded: plain MessagePack, with no `Content-Encoding` header. Many HTTP clients undo `Content-Encoding: zstd` themselves, and a proxy or CDN on the path can decode it when the request doesn't accept zstd (it was recorded with `Accept-Encoding: identity`). Check for the zstd magic bytes (`28 b5 2f fd`) before decompressing, as the examples above do. Chunks inside a `multi-zstd` body are always zstd frames.
 
 ### Market chunk
 
@@ -6156,7 +6374,7 @@ To stay current at the lowest cost, poll **`perpSnapshotTimestamp`** every 5 to 
 ## Limits, errors and billing
 
 - **Credits:** 250 per successful call, however many markets it returns. Errors are not billed.
-- **Rate limit:** 5 calls per 10 minutes **per API key**, shared across all GoldRush servers. Only calls that pass validation count. This is the one exception to the Info API's **no rate limits** rule, because a whole-exchange call is 10 to 15 MB.
+- **Rate limit:** 5 calls per 10 minutes **per API key**, shared across all GoldRush servers. Only calls that pass validation count. This is the one exception to the Info API's **no rate limits** rule, because a whole-exchange call is about 24 MB.
 
 | Condition | Status | Body |
 |---|---|---|
@@ -6172,6 +6390,10 @@ To stay current at the lowest cost, poll **`perpSnapshotTimestamp`** every 5 to 
 | Over the per-key rate limit | `429` | `{"error":"too_many_requests"}`, with `Retry-After: ` |
 | Newest snapshot older than 15 minutes | `503` | `{"error":"snapshot_stale","message":"…"}`, with `Retry-After: 60` |
 | Unexpected server failure | `502` | `{"error":"upstream_error","message":"internal error"}` |
+
+## Guides
+
+[How to get every open Hyperliquid position with perpSnapshots](https://goldrush.dev/guides/how-to-get-every-open-hyperliquid-position-with-perpsnapshots/) builds a liquidation heatmap, the largest and closest-to-liquidation positions, long/short positioning and a diff between two snapshots in Node.js, with every figure from a recorded snapshot.
 
 ## Using an existing perpSnapshots client
 
@@ -6217,6 +6439,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -6329,6 +6557,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -6484,6 +6718,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -6648,6 +6888,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-12-04_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## spotClearinghouseState | Hyperliquid Info API
@@ -6810,6 +7056,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## spotDeployState | Hyperliquid Info API
@@ -6958,6 +7210,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -7153,6 +7411,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## spotMeta | Hyperliquid Info API
@@ -7321,6 +7585,116 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-06-13_
+
+{/* generated:hl-footer-end */}
+
+---
+
+## stakingEvents | Hyperliquid Info API
+
+**Credit Cost:** 1 per call
+
+
+**Processing:** Realtime
+
+The Hyperliquid info endpoint with `type: "stakingEvents"` is used to query HYPE staking events across all users - delegations, undelegations, staking deposits and withdrawals - filtered by user, validator, type and time.
+
+> **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+> **Note:** - GoldRush-native. `stakingEvents` is not a `POST api.hyperliquid.xyz/info` method.
+- Every field except `type` is optional. With no filters it returns the most recent staking events across the whole network. `limit` defaults to 500, max 2000.
+- `eventType` filters on `delegate`, `undelegate`, `delegation` (both), `cDeposit`, `cWithdrawal` or `cStakingTransfer`, case-insensitive. An unknown value returns `[]`.
+- `amount` is a decimal string in HYPE. `currency` is always `"USDC"`, for compatibility with existing `stakingEvents` clients.
+- For one user's history in the upstream format, use [delegatorHistory](https://goldrush.dev/docs/api-reference/hyperliquid-info/delegator-history/). For current totals, use [delegatorSummary](https://goldrush.dev/docs/api-reference/hyperliquid-info/delegator-summary/).
+
+Returns HYPE staking events from GoldRush's historical store of HyperCore events, newest-first: delegations, undelegations, deposits into and withdrawals from the staking balance, and spot-to-staking transfers. Unlike [delegatorHistory](https://goldrush.dev/docs/api-reference/hyperliquid-info/delegator-history/), which is keyed on one user, `stakingEvents` can be filtered by any combination of `user`, `validator`, `eventType` and a `startTime`/`endTime` window, so one call answers questions like "who delegated to this validator last week" or "which unstake withdrawals are still pending".
+
+Every row has the same ten fields: `time`, `hash`, `eventType`, `txIndex`, `user`, `validator`, `amount`, `currency`, `isFinalized` and `isUndelegate`. Fields that don't apply to an event type are `null`, not omitted.
+
+## Endpoint
+
+```
+POST https://hypercore.goldrushdata.com/info
+Authorization: Bearer
+Content-Type: application/json
+```
+
+## Request
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `type` | `string` | Yes | Always `"stakingEvents"`. |
+
+### Example
+
+```bash cURL
+curl -X POST https://hypercore.goldrushdata.com/info \
+  -H "Authorization: Bearer $GOLDRUSH_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"type": "stakingEvents"}'
+```
+
+```typescript TypeScript
+const response = await fetch("https://hypercore.goldrushdata.com/info", {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${process.env.GOLDRUSH_API_KEY}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ type: "stakingEvents" }),
+});
+
+const data = await response.json();
+```
+
+```python Python
+import os, requests
+
+response = requests.post(
+    "https://hypercore.goldrushdata.com/info",
+    headers={"Authorization": f"Bearer {os.environ['GOLDRUSH_API_KEY']}"},
+    json={"type": "stakingEvents"},
+)
+
+data = response.json()
+```
+
+{/* generated:hl-linkhub-start */}
+
+## Related endpoints
+
+
+### delegations
+
+list a user’s active HYPE staking delegations.
+
+### delegatorHistory
+
+reconstruct the sequence of HYPE staking events behind the totals shown in delegatorSummary.
+
+### delegatorRewards
+
+fetch a user’s current HYPE staking position.
+
+### delegatorSummary
+
+get a one-shot snapshot of a user's HYPE staking position for dashboards and portfolio overviews.
+
+See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
+
+Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
+
+{/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## subAccounts | Hyperliquid Info API
@@ -7481,6 +7855,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userAbstraction | Hyperliquid Info API
@@ -7606,6 +7986,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -7749,6 +8135,12 @@ See all Hyperliquid endpoints: [Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -8297,6 +8689,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userFillsByTime | Hyperliquid Info API
@@ -8467,6 +8865,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userFills | Hyperliquid Info API
@@ -8630,6 +9034,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userFunding | Hyperliquid Info API
@@ -8780,6 +9190,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userNonFundingLedgerUpdates | Hyperliquid Info API
@@ -8923,6 +9339,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-20_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -9212,6 +9634,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userRole | Hyperliquid Info API
@@ -9345,6 +9773,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userToMultiSigSigners | Hyperliquid Info API
@@ -9477,6 +9911,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -9646,6 +10086,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-06-19_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userTwapSliceFills | Hyperliquid Info API
@@ -9808,6 +10254,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-06-13_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userVaultEquities | Hyperliquid Info API
@@ -9931,6 +10383,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-23_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -10062,6 +10520,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -10255,6 +10719,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## vaultSummaries | Hyperliquid Info API
@@ -10385,6 +10855,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-08-17_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -10613,5 +11089,11 @@ See all Hyperliquid endpoints: **Overview hub** · **Info API reference**
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-06-19_
+
+{/* generated:hl-footer-end */}
 
 ---

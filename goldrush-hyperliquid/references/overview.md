@@ -1,4 +1,7 @@
-# GoldRush Hyperliquid API Overview
+---
+title: "GoldRush Hyperliquid API Overview (goldrush-hyperliquid skill reference)"
+description: "GoldRush Hyperliquid API Overview: a reference file of the goldrush-hyperliquid Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Reference
 
@@ -105,7 +108,7 @@ Fetch account state for up to 50 wallets in one call.
 
 ## All Hyperliquid endpoints
 
-Every Hyperliquid endpoint reference page, grouped by surface. The **Info API** and **Hyperliquid WebSocket API** overviews cover each `type` in context; the full index below links straight to every endpoint's request/response schema.
+Every Hyperliquid endpoint reference page, grouped by surface. The **Hyperliquid Info API** and **Hyperliquid WebSocket API** overviews cover each `type` in context; the full index below links straight to every endpoint's request/response schema.
 
 ---
 
@@ -113,7 +116,7 @@ Pick the path that matches what you're building. All three use the same GoldRush
 
 ## Prerequisites
 
-A GoldRush API key. Sign up at [goldrush.dev/platform](https://goldrush.dev/platform/auth/register/), or apply to the Early Builders Program for free credits.
+A GoldRush API key. Sign up at [goldrush.dev/platform](https://goldrush.dev/platform/auth/register/).
 
 ### Vibe Coders
 
@@ -122,10 +125,6 @@ $10/mo - Built for solo builders and AI-native workflows.
 ### Teams
 
 $250/mo - Production-grade with priority support.
-
-### Early Builders
-
-Pre-revenue? Up to 1M credits over 12 months, free.
 
 ---
 
@@ -280,7 +279,7 @@ For batches larger than 50, issue multiple calls. Use cases: portfolio dashboard
 
 Drop-in `wss://` replacement with `l2Book`, `l2BookDiff`, and the GoldRush-native `l4Book` order-level stream. No per-IP subscription cap.
 
-### Info API
+### Hyperliquid Info API
 
 Every supported `/info` type, including candles, funding history, and GoldRush-native batch endpoints.
 

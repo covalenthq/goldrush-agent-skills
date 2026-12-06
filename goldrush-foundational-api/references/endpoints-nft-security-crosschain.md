@@ -1,4 +1,7 @@
-# NFT, Security & Cross-Chain Endpoints
+---
+title: "NFT, Security & Cross-Chain Endpoints (goldrush-foundational-api skill reference)"
+description: "NFT, Security & Cross-Chain Endpoints: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## NFT Token Ownership API
 
