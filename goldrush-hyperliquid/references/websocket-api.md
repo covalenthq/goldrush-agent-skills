@@ -1,4 +1,7 @@
-# Hyperliquid WebSocket API
+---
+title: "Hyperliquid WebSocket API (goldrush-hyperliquid skill reference)"
+description: "Hyperliquid WebSocket API: a reference file of the goldrush-hyperliquid Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Critical Rules
 
@@ -584,7 +587,7 @@ Enterprise SLA, dedicated capacity, regional pinning, and on-prem options are al
 
 > **Note:** - GoldRush-native: No `wss://api.hyperliquid.xyz/ws` equivalent.
 - Filters `coin` and `aggregateByTime` are both optional. Omit `coin` to stream every market.
-- Live-only: No historical snapshot on subscribe. For windowed history, use the Info API [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time/).
+- Live-only: No historical snapshot on subscribe. For windowed history, use the Hyperliquid Info API [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time/).
 - Same per-fill shape as `userFills`; channel name in messages is `allFills`.
 
 Subscribe once and receive every fill on HyperCore as it executes, batched per block as `[address, fill]` tuples. Optional `coin` filter narrows the stream to a single market; `aggregateByTime` merges partial fills of the same order in a block.
@@ -758,6 +761,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## builderFills | Hyperliquid WebSocket API
@@ -771,7 +780,7 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 > **Note:** - GoldRush-native: No `wss://api.hyperliquid.xyz/ws` equivalent.
 - Pass `builder` (string) for a single builder or `addresses` (string[]) for many. `aggregateByTime` optional.
-- Live-only: No historical snapshot on subscribe. For windowed history, use the Info API [`builderFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/builder-fills-by-time/).
+- Live-only: No historical snapshot on subscribe. For windowed history, use the Hyperliquid Info API [`builderFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/builder-fills-by-time/).
 - Same per-fill shape as `userFills`, plus `builder` and `builderFee` on every entry; channel name in messages is `builderFills`.
 
 Subscribe to one builder address (`builder`) or many (`addresses`) and receive every fill routed through those builders as they execute, batched per block as `[address, fill]` tuples. Each fill carries the matched `builder` address and the corresponding `builderFee`.
@@ -959,6 +968,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API r
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -1161,6 +1176,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-07-28_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## l2BookDiff | Hyperliquid WebSocket API
@@ -1179,6 +1200,7 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 - Pass `"marketTypes": ["spot"]`, or `"marketTypes":["outcome"]`, or a mix (e.g. `"marketTypes": ["perp","spot"]`), or use the wildcard `"marketTypes": ["*"]` to opt into spot, perps, outcome, and any future market types.
 - No 1000-subscription-per-IP cap - multiplex hundreds of `l2BookDiff` subscriptions on a single connection.
 - For OHLCV candles instead of raw book state, use the [Streaming API OHLCV streams](https://goldrush.dev/docs/api-reference/streaming-api/subscriptions/ohlcv-pairs-stream/).
+- See the [L2 Order Book Diff recipe](https://goldrush.dev/docs/goldrush-hyperliquid/websocket-api/l2-book-diff/) for patterns to maintain book state across one coin, a list, or every asset.
 
 **Note:** When `coin` is omitted, a credit rate of `10` **credits per minute subscribed** is applied.
 
@@ -1400,6 +1422,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API r
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -1783,6 +1811,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API r
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 
@@ -2301,6 +2335,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## liquidationFills | Hyperliquid WebSocket API
@@ -2315,7 +2355,7 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 > **Note:** - GoldRush-native:  No `wss://api.hyperliquid.xyz/ws` equivalent. The public WebSocket exposes per-wallet fills only; detecting liquidations there would require subscribing to every wallet and filtering.
 - Global stream: Every liquidation fill on HyperCore, across every wallet, on a single subscription. No `addresses` filter is accepted.
 - Every fill in this stream carries a non-null `liquidation` object. The rest of the payload mirrors `userFills`.
-- Live-only: No historical snapshot on subscribe. For historical liquidations, query the Streaming API [`HypercoreLedgerEvent`](https://goldrush.dev/docs/api-reference/streaming-api/types/hypercore-ledger-event/) type.
+- Live-only: No historical snapshot on subscribe. For a wallet's past liquidations, query its ledger history with the Hyperliquid Info API's [`userNonFundingLedgerUpdates`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-non-funding-ledger-updates/): liquidations are the entries whose `delta.type` is `liquidation`.
 
 Subscribe with no addresses filter to receive every liquidation fill on HyperCore across every wallet, in real time. Same payload shape as `userFills`, with the `liquidation` object populated (with `liquidatedUser`, `markPx`, `method`) on every entry.
 
@@ -2476,6 +2516,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## orderUpdates | Hyperliquid WebSocket API
@@ -2490,7 +2536,7 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 > **Note:** - Wire-compatible with `wss://api.hyperliquid.xyz/ws` `orderUpdates` subscription - same channel name, same per-update shape.
 - Up to 1,000 wallet addresses per subscription. Use `addresses` (string[]); aliases `user`(string) and `users` (string[]) are also accepted.
 - Messages are batched per HyperCore block; each push carries one or more `updates` entries, each with its own `user` field. Subscribe many wallets and receive one push per block containing every matching wallet’s events.
-- Live-only — no historical snapshot of resting orders on subscribe. For the current resting-order set, use the Info API  [`frontendOpenOrders`](https://goldrush.dev/docs/api-reference/hyperliquid-info/frontend-open-orders/). For historical fills, use [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time/).
+- Live-only — no historical snapshot of resting orders on subscribe. For the current resting-order set, use the Hyperliquid Info API  [`frontendOpenOrders`](https://goldrush.dev/docs/api-reference/hyperliquid-info/frontend-open-orders/). For historical fills, use [`userFillsByTime`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-fills-by-time/).
 - No 1,000-subscription-per-IP cap. Multiplex many `orderUpdates` subscriptions on a single connection.
 
 Subscribe to one or more wallets and receive their live order status updates the moment they change when an order is placed, filled, canceled, or rejected. The server batches one push per HyperCore block, carrying every matching update as an `updates` array of objects, each tagged with the originating `user`.
@@ -2677,6 +2723,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userFills | Hyperliquid WebSocket API
@@ -2691,7 +2743,7 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 > **Note:** - Wire-compatible with `wss://api.hyperliquid.xyz/ws` `userFills` subscription - same channel name, same per-fill shape.
 - Up to 1,000 wallet addresses per subscription. Use `addresses` (string[]); aliases `user`(string) and `users` (string[]) are also accepted.
 - Messages are batched per HyperCore block as `[address, fill]` tuples; subscribe many wallets, receive one push per block per wallet that had activity.
-- Live-only - no historical snapshot on subscribe. For windowed history, use the Info API `userFillsByTime`.
+- Live-only - no historical snapshot on subscribe. For windowed history, use the Hyperliquid Info API `userFillsByTime`.
 - No 1,000-subscription-per-IP cap. Multiplex many `userFills` subscriptions on a single connection.
 
 Subscribe to one or more wallets and receive their live trade fills the moment they execute. The server batches one push per HyperCore block, carrying every matching fill as `[address, fill]` tuples.
@@ -2880,6 +2932,12 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 
 {/* generated:hl-linkhub-end */}
 
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
+
 ---
 
 ## userNonFundingLedgerUpdates | Hyperliquid WebSocket API
@@ -2894,7 +2952,7 @@ Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliqu
 > **Note:** - Wire-compatible with `wss://api.hyperliquid.xyz/ws` `userNonFundingLedgerUpdates`subscription - same channel name, same `delta` shape per event.
 - Up to 1,000 wallet addresses per subscription. Use `addresses` (string[]); aliases `user`(string) and `users` (string[]) are also accepted.
 - Covers everything that moves USDC or token balances except funding payments - deposits, withdrawals, transfers, liquidations, vault actions, staking, rewards.
-- Live-only: `isSnapshot` is always `false` on this transport. For windowed history, use the Info API [`userNonFundingLedgerUpdates`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-non-funding-ledger-updates/).
+- Live-only: `isSnapshot` is always `false` on this transport. For windowed history, use the Hyperliquid Info API [`userNonFundingLedgerUpdates`](https://goldrush.dev/docs/api-reference/hyperliquid-info/user-non-funding-ledger-updates/).
 
 Subscribe to one or more wallets and receive every non-funding ledger event in real time: deposits, withdrawals, transfers, liquidations, vault deposits/withdrawals, staking, rewards, and more. Each push carries a list of `{time, hash, delta}` entries where `delta.type` identifies the event class and the remaining `delta` fields are type-specific.
 
@@ -3079,6 +3137,12 @@ See all Hyperliquid endpoints: **Overview hub** · **Hyperliquid WebSocket API r
 Served by the [GoldRush Hyperliquid API](https://goldrush.dev/products/hyperliquid-api/): a drop-in replacement for the public `/info` and `/ws` APIs at `hypercore.goldrushdata.com`, with no rate limits and every fill, order, trade, funding and ledger event retained from the start of HyperCore coverage.
 
 {/* generated:hl-linkhub-end */}
+
+{/* generated:hl-footer-start */}
+
+_Last reviewed: 2026-11-30_
+
+{/* generated:hl-footer-end */}
 
 ---
 

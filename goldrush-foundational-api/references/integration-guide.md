@@ -1,4 +1,7 @@
-# LLM Integration Guide
+---
+title: "LLM Integration Guide (goldrush-foundational-api skill reference)"
+description: "LLM Integration Guide: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 # GoldRush API - LLM Integration Guide (Condensed)
 
@@ -477,9 +480,9 @@ curl "https://api.covalenthq.com/v1/eth-mainnet/address/0x.../balances_v2/?no-sp
 - **Full API Documentation:** https://goldrush.dev/docs/
 - **API Reference:** https://goldrush.dev/docs/api-reference/
 - **Guides & Tutorials:** https://goldrush.dev/guides/
-- **Supported Chains:** https://goldrush.dev/docs/chains/overview
+- **Supported Chains:** https://goldrush.dev/docs/chains/overview/
 - **Status Page:** https://status.goldrush.dev/
-- **Get API Key:** https://goldrush.dev/platform
+- **Get API Key:** https://goldrush.dev/platform/
 - **Discord Community:** https://discord.gg/8ZWgu2pWY4
 - **GitHub:** https://github.com/covalenthq
 

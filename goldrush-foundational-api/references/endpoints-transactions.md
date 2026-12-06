@@ -1,4 +1,7 @@
-# Transaction Endpoints
+---
+title: "Transaction Endpoints (goldrush-foundational-api skill reference)"
+description: "Transaction Endpoints: a reference file of the goldrush-foundational-api Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Transaction API
 
@@ -795,6 +798,8 @@ Enabling `no-logs` reduces request cost to `0.05` credits/item.
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
 > **Note:** Only supports non-HD bitcoin addresses.
+
+**Related Bitcoin endpoints:** **Bitcoin HD Wallet Balance API** · **Bitcoin Balance API** · **Historical Bitcoin Balance API** · **Bitcoin chain overview**
 
 #### Related guides
 

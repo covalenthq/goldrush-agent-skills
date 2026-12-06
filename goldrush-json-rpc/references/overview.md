@@ -1,4 +1,7 @@
-# GoldRush JSON-RPC Overview
+---
+title: "GoldRush JSON-RPC Overview (goldrush-json-rpc skill reference)"
+description: "GoldRush JSON-RPC Overview: a reference file of the goldrush-json-rpc Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Reference
 

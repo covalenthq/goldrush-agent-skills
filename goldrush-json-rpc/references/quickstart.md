@@ -1,4 +1,7 @@
-# GoldRush JSON-RPC Quickstart
+---
+title: "GoldRush JSON-RPC Quickstart (goldrush-json-rpc skill reference)"
+description: "GoldRush JSON-RPC Quickstart: a reference file of the goldrush-json-rpc Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Header-based authentication
 

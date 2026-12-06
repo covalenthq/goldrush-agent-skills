@@ -1,4 +1,7 @@
-# GoldRush API for Solana - Overview
+---
+title: "GoldRush API for Solana - Overview (goldrush-solana skill reference)"
+description: "GoldRush API for Solana - Overview: a reference file of the goldrush-solana Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## Quick Reference
 

@@ -1,4 +1,7 @@
-# GoldRush JSON-RPC Methods
+---
+title: "GoldRush JSON-RPC Methods (goldrush-json-rpc skill reference)"
+description: "GoldRush JSON-RPC Methods: a reference file of the goldrush-json-rpc Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 ## `eth_*`
 

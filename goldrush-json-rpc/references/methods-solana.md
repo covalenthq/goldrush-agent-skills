@@ -1,4 +1,7 @@
-# GoldRush Solana JSON-RPC Methods
+---
+title: "GoldRush Solana JSON-RPC Methods (goldrush-json-rpc skill reference)"
+description: "GoldRush Solana JSON-RPC Methods: a reference file of the goldrush-json-rpc Agent Skill, generated from the GoldRush docs for AI agents."
+---
 
 Endpoint: `https://rpc.goldrushdata.com/v1/solana-mainnet` (HTTP); `wss://rpc.goldrushdata.com/v1/solana-mainnet` (subscriptions).
 Auth: `Authorization: Bearer <GOLDRUSH_API_KEY>` header. Commitment levels: `processed`, `confirmed`, `finalized`. Balances in lamports (1 SOL = 1e9 lamports).
