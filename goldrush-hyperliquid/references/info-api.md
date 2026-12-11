@@ -501,11 +501,13 @@ The pattern is the same for any HTTP client: override the base URL to `https://h
 
 The **public Hyperliquid `/info` API** is rate limited to **1200 request weight per minute per IP address**. Every `/info` request carries a weight cost, so heavy usage - polling many wallets, refreshing market state frequently, or running a fleet of workers behind one IP - hits the cap quickly and starts getting throttled.
 
-**The GoldRush Hyperliquid Info API removes this limit entirely.** It's a **drop-in `/info` replacement** on `hypercore.goldrushdata.com/info` with byte-for-byte identical request and response shapes, but **no per-IP, per-key, or per-address rate limits** (the one exception is the whole-exchange **`perpSnapshots`**, below).
+**The GoldRush Hyperliquid Info API removes the weight cap.** It's a **drop-in `/info` replacement** on `hypercore.goldrushdata.com/info` with byte-for-byte identical request and response shapes. On Professional and Inner Circle keys there are **no per-IP, per-key, or per-address rate limits** (the one exception is the whole-exchange **`perpSnapshots`**, below).
+
+**Trial and Vibe Coding keys are limited to 2 requests per second per key** on `/info` and `/labs`. Over the limit a request returns `429 Too Many Requests`.
 
 ## No rate limits with GoldRush
 
-With no weight cap and no per-IP throttling, you can:
+On Professional and Inner Circle keys, with no weight cap and no per-IP throttling, you can:
 
 - Poll any user-state endpoint as fast as your code wants.
 - Open as many concurrent connections as your client supports.
@@ -517,7 +519,7 @@ For wallet-level real-time updates without polling at all, use the WebSocket **`
 
 ### One exception: whole-exchange snapshots
 
-**`perpSnapshots`** returns every open perp position on Hyperliquid, about 24 MB for the whole exchange, so it is limited to **5 calls per 10 minutes per API key**. Over the limit it returns `429 {"error":"too_many_requests"}` with a `Retry-After` header. A new snapshot only appears about every 12 minutes, so poll the free **`perpSnapshotTimestamp`** and call `perpSnapshots` only when its `snapshot_id` changes. Every other `/info` type stays unlimited.
+**`perpSnapshots`** returns every open perp position on Hyperliquid, about 24 MB for the whole exchange, so it is limited to **5 calls per 10 minutes per API key**. Over the limit it returns `429 {"error":"too_many_requests"}` with a `Retry-After` header. A new snapshot only appears about every 12 minutes, so poll the free **`perpSnapshotTimestamp`** and call `perpSnapshots` only when its `snapshot_id` changes. Every other `/info` type stays unlimited on Professional and Inner Circle keys.
 
 ## How caching works
 
@@ -530,7 +532,7 @@ Responses are served from a real-time cache that's kept fresh by direct ingestio
 
 ## Recommended polling cadences
 
-You're not rate-limited, but polling smartly saves your own bandwidth.
+On Professional and Inner Circle keys you're not rate-limited, but polling smartly saves your own bandwidth. On a Trial or Vibe Coding key, keep the total under 2 requests per second.
 
 | Endpoint | Recommended interval | Notes |
 |---|---|---|
@@ -541,7 +543,7 @@ You're not rate-limited, but polling smartly saves your own bandwidth.
 
 ## Watch out for client-side limits
 
-GoldRush has no rate limits, but the rest of your stack might:
+Professional and Inner Circle keys have no GoldRush rate limits, but the rest of your stack might:
 
 - **Browser fetch concurrency** - most browsers cap at ~6 concurrent requests per host. Use connection pooling on the server side or batch requests.
 - **HTTP/2 stream limits** - most clients allow 100+ concurrent streams per connection by default. Bump if you're saturating.

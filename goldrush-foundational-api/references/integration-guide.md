@@ -21,8 +21,8 @@ description: "LLM Integration Guide: a reference file of the goldrush-foundation
 | **Protocol** | HTTPS only (HTTP will fail) |
 
 **Rate Limits:**
-- Free 14 day trial: 25,000 API credits/month, 4 requests/second, no overages
-- Vibe Coding tier: $10/month for 10,000 included API credits, 4 requests/second, overages at $0.001/credit
+- Free 14 day trial: 25,000 API credits/month, 2 requests/second, no overages
+- Vibe Coding tier: $10/month for 10,000 included API credits, 2 requests/second, overages at $0.001/credit
 - Professional: $250/month for 300,000 included API credits, 50 requests/second, overages at $0.00077/credit
 - x402 (Pay-Per-Request): No subscription required, 100 requests/minute per wallet, pay with stablecoins on Base
 
@@ -675,8 +675,8 @@ The Foundational API enforces rate limits based on your plan tier:
 
 | Plan | Rate Limit | API Credits |
 | :--- | :--- | :--- |
-| 14-day Free Trial | 4 RPS | 25,000 |
-| Vibe Coding ($10/mo) | 4 RPS | 10,000 |
+| 14-day Free Trial | 2 RPS | 25,000 |
+| Vibe Coding ($10/mo) | 2 RPS | 10,000 |
 | Professional ($250/mo) | 50 RPS | 300,000 |
 | Inner Circle | Custom (up to 100+ RPS) | Custom SLA |
 
@@ -853,8 +853,8 @@ Each error includes a descriptive JSON body for debugging. For a complete guide 
 ### What is the rate limit for API calls?
 
 The GoldRush Foundational API enforces rate limits based on the user's plan:
-* 14-day Free Trial: 4 requests per second (RPS), 25,000 API credits.
-* Vibe Coding Plan ($10/mo): 4 RPS, 10,000 API credits.
+* 14-day Free Trial: 2 requests per second (RPS), 25,000 API credits.
+* Vibe Coding Plan ($10/mo): 2 RPS, 10,000 API credits.
 * Professional Plan ($250/mo): 50 RPS, 300,000 API credits.
 * Inner Circle: Custom limits, typically up to 100 RPS or higher, based on SLAs.
 

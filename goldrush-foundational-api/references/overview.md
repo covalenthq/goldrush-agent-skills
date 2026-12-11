@@ -13,7 +13,7 @@ description: "GoldRush Foundational API Overview: a reference file of the goldru
 | **API Key** | Sign up at goldrush.dev/platform (starts with `cqt_` or `ckey_`) |
 | **SDK** | `@covalenthq/client-sdk` (TypeScript) |
 | **Response Format** | JSON |
-| **Rate Limits** | 4 RPS (Vibe Coding) / 50 RPS (Professional) |
+| **Rate Limits** | 2 RPS (Vibe Coding) / 50 RPS (Professional) |
 
 ---
 
