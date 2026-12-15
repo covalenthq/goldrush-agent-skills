@@ -17,7 +17,7 @@ npx @covalenthq/goldrush-cli auth
 goldrush balances eth-mainnet vitalik.eth
 
 # Stream new DEX pairs
-goldrush new_pairs solana-mainnet raydium
+goldrush new_pairs base-mainnet uniswap-v2
 
 # Set up MCP for Claude
 goldrush install
