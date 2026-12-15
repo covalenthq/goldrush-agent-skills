@@ -112,10 +112,10 @@ This returns ERC20s, native tokens, NFTs, USD values, and 24h changes in a forma
 Watch new liquidity pairs launch in real time:
 
 ```bash
-goldrush new_pairs solana-mainnet raydium
+goldrush new_pairs base-mainnet uniswap-v2
 ```
 
-Filter by protocol, navigate with arrow keys, and copy addresses to clipboard. Supports 35+ protocol integrations across 9 chains.
+Filter by protocol, navigate with arrow keys, and copy addresses to clipboard. Supports DEX protocol integrations across 8 chains.
 
 ## Set Up MCP for AI Agents
 
@@ -179,14 +179,14 @@ goldrush watch 0xbaed383ede0e5d9d72430661f3285daa77e9439f base-mainnet
 
 ### `goldrush new_pairs`
 
-Live stream of new DEX liquidity pairs as they're created. Supports 35+ protocol integrations across 9 chains: Uniswap V2/V3, PancakeSwap, Raydium, Pump.fun, Moonshot, Meteora, Orca, Shadow, Clanker, Virtuals, nad.fun, and more.
+Live stream of new DEX liquidity pairs as they're created. Supports DEX protocol integrations across 8 chains: Uniswap V2/V3, PancakeSwap, Shadow, Clanker, Virtuals, nad.fun, and more.
 
 ```bash
 goldrush new_pairs  [protocols...]
 ```
 
 ```bash
-goldrush new_pairs solana-mainnet raydium pump-fun
+goldrush new_pairs base-mainnet uniswap-v2 uniswap-v3
 ```
 
 Filter by protocol, navigate with arrow keys, and copy addresses to clipboard.
