@@ -94,7 +94,7 @@ Auth: `Authorization: Bearer <GOLDRUSH_API_KEY>` header. Commitment levels: `pro
 | `getTokenSupply` | HTTP | 0.01 | Returns the total supply of an SPL token. |
 | `getTokenLargestAccounts` | HTTP | 0.05 | Returns the 20 largest accounts for an SPL token mint. |
 | `getTokenAccountsByDelegate` | HTTP | 0.05 | Returns all SPL token accounts delegated to an address. |
-| `requestAirdrop` | HTTP | 0.01 | Requests an airdrop of lamports to an account (devnet/testnet). |
+| `requestAirdrop` | HTTP | 0.01 | Not available on GoldRush: airdrops exist only on devnet and testnet, and GoldRush serves mainnet-beta. |
 
 ## Subscriptions
 
@@ -886,7 +886,7 @@ Auth: `Authorization: Bearer <GOLDRUSH_API_KEY>` header. Commitment levels: `pro
 
 ### `requestAirdrop`
 
-**Summary:** Requests an airdrop of lamports to an account (devnet/testnet).
+**Summary:** Not available on GoldRush: airdrops exist only on devnet and testnet, and GoldRush serves mainnet-beta.
 
 **Parameters:**
 
