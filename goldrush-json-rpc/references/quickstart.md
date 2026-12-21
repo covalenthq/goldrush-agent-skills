@@ -309,6 +309,13 @@ Authentication and credit failures return the standard JSON-RPC error envelope w
 | `402 Payment Required` | `-32003` | Insufficient credits | Top up your credit balance |
 | `429 Too Many Requests` | `-32005` | Rate limit exceeded | Back off and retry after `Retry-After` |
 
+The chain in the URL is checked before your key. These two answers have no JSON-RPC envelope:
+
+| HTTP | Meaning | Resolution |
+|------|---------|-----------|
+| `404 Not Found` | The `{slug}` in `https://rpc.goldrushdata.com/v1/{slug}` isn't a chain GoldRush serves | Check the slug against **Supported Chains** |
+| `410 Gone` | The chain was retired: the testnets, on December 21, 2026 | Point the client at a mainnet, and stop any periodic job that calls the retired chain |
+
 Example failure body:
 
 ```json
