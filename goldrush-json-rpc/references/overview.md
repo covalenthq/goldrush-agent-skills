@@ -11,7 +11,7 @@ description: "GoldRush JSON-RPC Overview: a reference file of the goldrush-json-
 | **Authentication** | `Authorization: Bearer <GOLDRUSH_API_KEY>` (same key as Foundational/x402) |
 | **EVM methods** | `eth_*`, `net_*`, `web3_*`, `debug_*`, `trace_*` |
 | **Solana methods** | account/block/transaction/token/slot/network/inflation reads + WebSocket subscriptions |
-| **Launch chains** | Ethereum, Polygon, BNB, Arbitrum, Base, HyperEVM, MegaETH, Monad, Tempo, Solana |
+| **Chains** | 38 mainnets, Solana included: `eth-mainnet`, `matic-mainnet`, `bsc-mainnet`, `optimism-mainnet`, `base-mainnet`, `gnosis-mainnet`, `arbitrum-mainnet`, `arbitrum-nova-mainnet`, `avalanche-mainnet`, `fantom-mainnet`, `sonic-mainnet`, `celo-mainnet`, `moonbeam-mainnet`, `moonbeam-moonriver`, `linea-mainnet`, `mantle-mainnet`, `zksync-mainnet`, `scroll-mainnet`, `blast-mainnet`, `zetachain-mainnet`, `bnb-opbnb-mainnet`, `taiko-mainnet`, `berachain-mainnet`, `sei-mainnet`, `apechain-mainnet`, `unichain-mainnet`, `ink-mainnet`, `world-mainnet`, `megaeth-mainnet`, `monad-mainnet`, `hyperevm-mainnet`, `tempo-mainnet`, `cronos-mainnet`, `cronos-zkevm-mainnet`, `redstone-mainnet`, `lens-mainnet`, `robinhood-mainnet`, `solana-mainnet` |
 | **Archive depth** | full archive |
 | **Pricing** | pay-per-call from GoldRush credit balance |
 | **SLA** | 99.9% monthly uptime for production accounts |
@@ -67,7 +67,7 @@ The result: lower p99 latency than any single provider, no single-vendor depende
 
 ## What's supported
 
-- **10 mainnet networks at launch**: Ethereum, Polygon, BNB Smart Chain, Arbitrum, Base, HyperEVM, MegaETH, Monad, Tempo, and Solana
+- **Mainnets across EVM and Solana**: Ethereum, Polygon, BNB Smart Chain, Arbitrum, Base, HyperEVM, MegaETH, Monad, Tempo, Robinhood Chain and Solana, plus every other chain in **Supported Chains**
 - **EVM methods** across the `eth_*`, `net_*`, `web3_*`, `debug_*`, and `trace_*` namespaces
 - **Solana methods**: the full account, block, transaction, token, slot, network, and inflation method set, plus WebSocket subscriptions (`accountSubscribe`, `logsSubscribe`, `programSubscribe`, `signatureSubscribe`, …)
 - **Drop-in compatibility** with `viem`, `ethers`, `web3.js`, `web3.py` (EVM) and `@solana/kit`, `@solana/web3.js`, `solana-py` (Solana), plus raw `fetch` and `curl`
