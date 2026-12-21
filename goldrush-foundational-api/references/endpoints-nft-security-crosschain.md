@@ -386,6 +386,252 @@ Rebasing tokens (e.g. stETH, aTokens, cTokens) are supported on [Foundational Ch
 
 ---
 
+## Multichain Wallet PnL API
+
+**Operation Identity:**
+- Operation ID: `getMultiChainWalletPnl`
+- `GET /v1/allchains/address/{walletAddress}/pnl/`
+
+**Role:** specialized | **Credit Cost:** 3 per call | **API Type:** REST | **Status:** Beta
+
+**Use Cases:** wallets, accounting-tax-reporting, portfolio-tracking
+
+**Chains:** eth-mainnet, base-mainnet, arbitrum-mainnet, optimism-mainnet, matic-mainnet, bsc-mainnet, avalanche-mainnet, gnosis-mainnet, linea-mainnet, unichain-mainnet (+12 more)
+
+### Path Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `walletAddress` | string | Yes | The requested address. Passing in an `ENS` name resolves automatically. |
+
+### Query Parameters
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `chains` | string | No | every | Comma separated list of up to 25 chain names or IDs to compute PnL on. Defaults to every supported chain the wallet has activity on. |
+| `with` | string | No | - | Comma separated list of up to 4 more addresses of the same owner. Transfers between addresses in the set are ignored, and their PnL is computed as one wallet. |
+| `tokens` | string | No | - | Comma separated list of up to 100 `chainName:contractAddress` pairs to limit the result to; `chainName:native` is the chain's gas token. The wallet figures are then the sum of these tokens. |
+| `quote-currency` | string | No | - | The currency to convert. Supports `USD` only. |
+
+### Response Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `address` | `string` | The requested address, lower-case. |
+| `addresses` | `array` | The wallet set: the requested address first, then the `with` addresses. |
+| `updated_at` | `string` | When the PnL was computed. Every call recomputes; nothing is cached. |
+| `quote_currency` | `string` | The quote currency, always `USD`. |
+| `chains` | `array` | The chains read. |
+| `total_count` | `integer` | Transactions classified, counted once when several addresses in the set share one. |
+| `total_gain_quote` | `number` | Realized plus unrealized gain, in USD. |
+| `pretty_total_gain_quote` | `string` | A prettier version of `total_gain_quote` for rendering purposes. `null` when it is `null`. |
+| `realized_gain_quote` | `number` | Gain realized by sales: proceeds less the FIFO cost basis and fees of what was sold, in USD. |
+| `pretty_realized_gain_quote` | `string` | A prettier version of `realized_gain_quote` for rendering purposes. `null` when it is `null`. |
+| `unrealized_gain_quote` | `number` | Current value of the open lots less their remaining cost, in USD. A token with no current price adds nothing. |
+| `pretty_unrealized_gain_quote` | `string` | A prettier version of `unrealized_gain_quote` for rendering purposes. `null` when it is `null`. |
+| `relative_total_gain_percentage` | `number` | `total_gain_quote` as a percentage of `realized_cost_basis_quote` plus `open_cost_basis_quote`. `null` when that base is 0. |
+| `relative_realized_gain_percentage` | `number` | `realized_gain_quote` as a percentage of `realized_cost_basis_quote`. `null` when the base is 0. |
+| `relative_unrealized_gain_percentage` | `number` | `unrealized_gain_quote` as a percentage of `open_cost_basis_quote`. `null` when the base is 0. |
+| `net_invested_quote` | `number` | Remaining cost of the open lots that were bought, in USD. Tokens received from other wallets don't count. |
+| `pretty_net_invested_quote` | `string` | A prettier version of `net_invested_quote` for rendering purposes. `null` when it is `null`. |
+| `total_invested_quote` | `number` | Everything bought, including fees, in USD. |
+| `pretty_total_invested_quote` | `string` | A prettier version of `total_invested_quote` for rendering purposes. `null` when it is `null`. |
+| `realized_cost_basis_quote` | `number` | Cost basis of what was sold, in USD. |
+| `pretty_realized_cost_basis_quote` | `string` | A prettier version of `realized_cost_basis_quote` for rendering purposes. `null` when it is `null`. |
+| `open_cost_basis_quote` | `number` | Cost basis of what is still held and has a current price, in USD. |
+| `pretty_open_cost_basis_quote` | `string` | A prettier version of `open_cost_basis_quote` for rendering purposes. `null` when it is `null`. |
+| `received_external_quote` | `number` | Market value of tokens received from other wallets, in USD. |
+| `pretty_received_external_quote` | `string` | A prettier version of `received_external_quote` for rendering purposes. `null` when it is `null`. |
+| `sent_external_quote` | `number` | Market value of tokens sent to other wallets, in USD. A transfer out is not a sale. |
+| `pretty_sent_external_quote` | `string` | A prettier version of `sent_external_quote` for rendering purposes. `null` when it is `null`. |
+| `income_quote` | `number` | Airdrops, claims and protocol yield, valued at market when received, in USD. |
+| `pretty_income_quote` | `string` | A prettier version of `income_quote` for rendering purposes. `null` when it is `null`. |
+| `total_gas_quote` | `number` | Gas paid, in USD, each fee counted once. |
+| `pretty_total_gas_quote` | `string` | A prettier version of `total_gas_quote` for rendering purposes. `null` when it is `null`. |
+| `items` | `array` | One item per asset, sorted by `quote` and then `total_gain_quote`, both descending. Each wallet figure is the sum of these items. |
+| `warnings` | `array` | Conditions that make a figure incomplete or approximate, such as a missing price or an incomplete history. |
+
+### Item Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `asset_key` | `string` | The lot queue the item tracks: `native:ETH` for ETH across every ETH-gas chain, `asset:USDC` for a canonical stablecoin across chains, else `chain:contract`. |
+| `contract_name` | `string` | The string returned by the `name()` method. `null` for a token the wallet no longer holds. |
+| `contract_display_name` | `string` | A display-friendly name for the contract. `null` for a token the wallet no longer holds. |
+| `contract_ticker_symbol` | `string` | The ticker symbol for this contract. `null` when no transfer names it. |
+| `contract_address` | `string` | The token's contract address, lower-case. The native token is the chain's on-chain address, eg: `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` on eth-mainnet. `null` when the item spans several chains. |
+| `contract_decimals` | `integer` | Use contract decimals to format the balance for display purposes - divide the balance by `10^{contract_decimals}`. When the item's tokens differ, the largest. |
+| `logo_urls` | `object` | The contract logo URLs. `chain_logo_url` is `null` when the item spans several chains. |
+| `is_native_token` | `boolean` | Indicates if every implementation is its chain's native gas token, eg: ETH on Ethereum. |
+| `chain_id` | `string` | The chain ID that this item is on, eg: `1`. `null` when the item spans several chains. |
+| `chain_name` | `string` | The chain name that this item is on, eg: `eth-mainnet`. `null` when the item spans several chains. |
+| `implementations` | `array<object>` | Every chain and contract the item covers. |
+| `balance` | `string` | b;Units held per the open lots. Use `contract_decimals` to scale this balance for display purposes. |
+| `quote_rate` | `number` | The token's current price in USD. `null` when there is none. |
+| `quote` | `number` | `balance` scaled by `contract_decimals`, times `quote_rate`, in USD. `null` when there is no price. |
+| `pretty_quote` | `string` | A prettier version of the quote for rendering purposes. `null` when there is no price. |
+| `total_gain_quote` | `number` | Realized plus unrealized gain, in USD. |
+| `pretty_total_gain_quote` | `string` | A prettier version of `total_gain_quote` for rendering purposes. `null` when it is `null`. |
+| `realized_gain_quote` | `number` | Gain realized by sales: proceeds less the FIFO cost basis and fees of what was sold, in USD. |
+| `pretty_realized_gain_quote` | `string` | A prettier version of `realized_gain_quote` for rendering purposes. `null` when it is `null`. |
+| `unrealized_gain_quote` | `number` | Current value of the open lots less their remaining cost, in USD. A token with no current price adds nothing. |
+| `pretty_unrealized_gain_quote` | `string` | A prettier version of `unrealized_gain_quote` for rendering purposes. `null` when it is `null`. |
+| `relative_total_gain_percentage` | `number` | `total_gain_quote` as a percentage of `realized_cost_basis_quote` plus `open_cost_basis_quote`. `null` when that base is 0. |
+| `relative_realized_gain_percentage` | `number` | `realized_gain_quote` as a percentage of `realized_cost_basis_quote`. `null` when the base is 0. |
+| `relative_unrealized_gain_percentage` | `number` | `unrealized_gain_quote` as a percentage of `open_cost_basis_quote`. `null` when the base is 0. |
+| `net_invested_quote` | `number` | Remaining cost of the open lots that were bought, in USD. Tokens received from other wallets don't count. |
+| `pretty_net_invested_quote` | `string` | A prettier version of `net_invested_quote` for rendering purposes. `null` when it is `null`. |
+| `total_invested_quote` | `number` | Everything bought, including fees, in USD. |
+| `pretty_total_invested_quote` | `string` | A prettier version of `total_invested_quote` for rendering purposes. `null` when it is `null`. |
+| `realized_cost_basis_quote` | `number` | Cost basis of what was sold, in USD. |
+| `pretty_realized_cost_basis_quote` | `string` | A prettier version of `realized_cost_basis_quote` for rendering purposes. `null` when it is `null`. |
+| `open_cost_basis_quote` | `number` | Cost basis of what is still held and has a current price, in USD. |
+| `pretty_open_cost_basis_quote` | `string` | A prettier version of `open_cost_basis_quote` for rendering purposes. `null` when it is `null`. |
+| `received_external_quote` | `number` | Market value of tokens received from other wallets, in USD. |
+| `pretty_received_external_quote` | `string` | A prettier version of `received_external_quote` for rendering purposes. `null` when it is `null`. |
+| `sent_external_quote` | `number` | Market value of tokens sent to other wallets, in USD. A transfer out is not a sale. |
+| `pretty_sent_external_quote` | `string` | A prettier version of `sent_external_quote` for rendering purposes. `null` when it is `null`. |
+| `income_quote` | `number` | Airdrops, claims and protocol yield, valued at market when received, in USD. |
+| `pretty_income_quote` | `string` | A prettier version of `income_quote` for rendering purposes. `null` when it is `null`. |
+| `total_gas_quote` | `number` | Gas paid, in USD, each fee counted once. |
+| `pretty_total_gas_quote` | `string` | A prettier version of `total_gas_quote` for rendering purposes. `null` when it is `null`. |
+
+### Warning Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `code` | `string` | One of `missing_price`, `going_short`, `incomplete_history`, `unclassified`, `held_in_protocol`, `in_transit`, `balance_mismatch`, `nft_excluded`, `loans_untracked`. |
+| `message` | `string` | What happened, in words. |
+| `asset_key` | `string` | The item the warning concerns, or `null`. |
+| `chain_name` | `string` | The chain of the transaction the warning concerns, or `null`. |
+| `tx_hash` | `string` | The hash of the transaction the warning concerns, or `null`. |
+
+
+**Credit Cost:** 3 per call
+
+**Processing:** Realtime
+
+> **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
+
+> **Note:** By default, every supported chain the wallet has activity on is read; `chains` narrows it (up to `25`).
+
+PnL is computed by FIFO lot matching over the wallet's full transaction history, priced at the daily historical rate of each transfer. Swaps are buys and sells; tokens received from another wallet start a lot at the market rate but never count as invested; airdrops and claims are income at market; a transfer out is not a sale; gas is shared over the transaction's trading legs.
+
+Every call recomputes from the full history; nothing is cached. The computation stops after `50` seconds: a wallet that needs longer, or has more than `5,000` transactions on one chain or more than `10,000` in all, is answered with a `422`. Retrying won't help.
+
+Each call costs `3` credits, however many chains the wallet is on. A call stopped at a limit (`422`) is charged; other errors are not.
+
+Only `USD` is supported. NFTs are not counted. Lending positions and tokens deposited in a protocol are flagged in `warnings` rather than valued.
+
+`with` adds up to 4 more addresses of the same owner (5 in all); transfers between them are ignored.
+
+For one chain only, use [Get wallet PnL for address](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-wallet-pnl-for-address/).
+
+### What the Multichain Wallet PnL API returns
+
+The Multichain Wallet PnL API returns a wallet's realized, unrealized and total profit and loss in USD across every chain it uses, in one call. It finds the chains from the wallet's activity, reads the full history on each, and matches lots FIFO across all of them. So a token bought on one chain and sold on another keeps its cost basis.
+
+The response has the same fields as **Get wallet PnL for address**, with `chains` listing the chains read. **How profit and loss is calculated** explains the rules.
+
+### Get a wallet's PnL across all chains
+
+```bash cURL
+curl -H "Authorization: Bearer $GOLDRUSH_API_KEY" \
+  "https://api.covalenthq.com/v1/allchains/address/0xa4b7bbe1e822a74248b7766ee5f90d258b9dc8da/pnl/"
+```
+
+```python Python
+import os
+import requests
+
+url = "https://api.covalenthq.com/v1/allchains/address/0xa4b7bbe1e822a74248b7766ee5f90d258b9dc8da/pnl/"
+headers = {"Authorization": f"Bearer {os.environ['GOLDRUSH_API_KEY']}"}
+
+resp = requests.get(url, headers=headers, timeout=90)
+resp.raise_for_status()
+pnl = resp.json()["data"]
+
+print("chains read:", ", ".join(pnl["chains"]))
+print(f"total {pnl['pretty_total_gain_quote']} = realized {pnl['pretty_realized_gain_quote']} + unrealized {pnl['pretty_unrealized_gain_quote']}")
+```
+
+```javascript JavaScript
+const url =
+  "https://api.covalenthq.com/v1/allchains/address/0xa4b7bbe1e822a74248b7766ee5f90d258b9dc8da/pnl/";
+const res = await fetch(url, {
+  headers: { Authorization: `Bearer ${process.env.GOLDRUSH_API_KEY}` },
+  signal: AbortSignal.timeout(90_000),
+});
+if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+const { data } = await res.json();
+
+console.log("chains read:", data.chains.join(", "));
+console.log(`total ${data.pretty_total_gain_quote} = realized ${data.pretty_realized_gain_quote} + unrealized ${data.pretty_unrealized_gain_quote}`);
+```
+
+### Choose the chains
+
+By default every supported chain the wallet has activity on is read. Pass `chains` (names or IDs, up to 25) to read only those:
+
+```bash
+curl -H "Authorization: Bearer $GOLDRUSH_API_KEY" \
+  "https://api.covalenthq.com/v1/allchains/address/0x6b03fb0a9e97cd403775f72f96efa9b9c9a3393b/pnl/?chains=eth-mainnet,base-mainnet,arbitrum-mainnet"
+```
+
+A chain name that doesn't exist is a `404`, and a chain the PnL engine doesn't read is a `400` (`Chain {name} does not support PnL`).
+
+### How assets are grouped across chains
+
+Rows are keyed by `asset_key`, the lot queue they track:
+
+- **`native:ETH`**: ETH on every chain that uses it for gas (Ethereum, Base, Arbitrum, Optimism and the rest) is one row. ETH bridged from Ethereum to Base keeps its cost basis.
+- **`asset:USDC`** (and the other canonical stablecoins): one row across chains.
+- **`chain:contract`**: any other token, one row per chain.
+
+When an item spans several chains, `chain_id`, `chain_name`, `contract_address` and `logo_urls.chain_logo_url` are `null`, and `implementations` lists each chain (`chain_id`, `chain_name`) and contract it covers.
+
+### Combine wallets across chains
+
+Pass up to four more addresses in `with` (five in all). They're treated as one owner on every chain, so transfers between them are ignored, and a transaction two of them share is counted once.
+
+### Limits and errors
+
+A wallet with more than `5,000` transactions on any one chain, more than `10,000` in all, or too much history to compute in one request is answered with a `422` and no partial result. For a wallet that big, call **Get wallet PnL for address** chain by chain, or pass fewer `chains`.
+
+```json
+{
+  "data": null,
+  "error": true,
+  "error_message": "More than 10000 transactions; too large to compute in one request",
+  "error_code": 422
+}
+```
+
+### FAQ
+
+#### How do I get a wallet's PnL across all chains?
+
+Call `GET /v1/allchains/address/{walletAddress}/pnl/`. It finds the chains the wallet has used, reads each one's history, and returns a single realized, unrealized and total figure in USD, with one row per asset.
+
+#### Does bridging break the cost basis?
+
+No. Bridged tokens move with their cost and come out on the destination chain, and ETH and the canonical stablecoins are each one row across chains. A bridge that leaves but hasn't arrived raises an `in_transit` warning.
+
+#### Which chains are included?
+
+By default, every one of the 22 supported EVM chains the wallet has activity on. Pass `chains` to choose them; `data.chains` lists the chains read.
+
+#### Why is the multichain call slower than one chain?
+
+It reads every chain's full history before answering, and recomputes on every call. For very active wallets, the single-chain endpoint or a shorter `chains` list stays under the 10,000-transaction and 50-second limits.
+
+### Related
+
+- **Get wallet PnL for address**: one chain, with how PnL is calculated and every field explained.
+- **Get address activity**: the chains a wallet has used.
+
+---
+
 ## Cross-Chain Transaction History API
 
 **Operation Identity:**
