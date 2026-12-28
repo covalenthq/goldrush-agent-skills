@@ -324,6 +324,8 @@ description: "Balance Endpoints: a reference file of the goldrush-foundational-a
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
+> **Note:** For an address's current balance, use the [Bitcoin Balance API](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-bitcoin-balance-for-address/).
+
 **Related Bitcoin endpoints:** **Bitcoin HD Wallet Balance API** · **Bitcoin Balance API** · **Bitcoin Transaction History API** · **Bitcoin chain overview**
 
 ---
@@ -457,7 +459,9 @@ description: "Balance Endpoints: a reference file of the goldrush-foundational-a
 
 > **Tip:** Estimate your monthly cost for this API using the **Pricing Calculator**.
 
-> **Note:** Endpoint only supported on all [Foundational Chains](https://goldrush.dev/chains/).
+> **Note:** For the tokens an address holds now, use the [Token Balance API](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-token-balances-for-address/).
+
+Endpoint only supported on all [Foundational Chains](https://goldrush.dev/chains/).
 
 Rebasing tokens (e.g. stETH, aTokens, cTokens) also supported on [Foundational Chains](https://goldrush.dev/docs/chains/overview/#foundational-chains).
 
